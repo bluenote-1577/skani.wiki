@@ -22,6 +22,7 @@ The gtdb database is formatted in a special way. In order to process the referen
 to do a bit of work. We can run the following to collect all genomes locations into a file called `gtdb_file_names.txt`.
 
 ``` 
+find gtdb_genomes_reps_r207/ | grep .fna > gtdb_file_names.txt
 ```
 
 ### 3. Use `skani sketch` to index the database. 
