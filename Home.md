@@ -1,3 +1,3 @@
 Welcome to the skani wiki!
 
-See the sidebar for tutorials/manuals on using skani.
+See below for more information on how to optimally use skani. 
