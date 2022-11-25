@@ -1,5 +1,3 @@
-## Advanced
-
 ### ANI calculations for small genomes/reads
 
 skani is not necessarily designed for comparing long-reads or small contigs, but it seems to work relatively well for ANI when the reads/contigs are long enough. 
