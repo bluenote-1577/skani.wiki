@@ -62,9 +62,14 @@ Ref_file	Query_file	ANI	Align_fraction_query	Align_fraction_reference	ANI_95_per
 ...
 ```
 
-The output is sorted by closest reference to the query, so the closest E. coli genome in the database is E. coli DSM 30083, which has an ANI of 96.99% with the E. coli we downloaded (which is E. coli K12).
+The output is sorted by closest reference to the query, so the closest E. coli genome in the database is given by the first line. Each column of the output gives some information. The name of the reference organism is given by the second last column, which is E. coli DSM 30083. The columns
 
-For more information on the results, see the [README](https://github.com/bluenote-1577/skani/edit/main/README.md). Each line will give some information about the genome that's related to the query (i.e. the E. coli genome we downloaded) 
+```
+ANI	Align_fraction_query	Align_fraction_reference
+0.9699	0.9116	0.8404
+```
+
+tell us that the ANI between these two genomes are 96.99%, the query E. coli had 91.16% of its genome aligned, the reference genome had 84.04% of its genome aligned. 
 
 This only took ~6 seconds for my system and 4.7 GB of memory:
 
