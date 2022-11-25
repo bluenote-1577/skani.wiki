@@ -100,7 +100,7 @@ instead. To query multiple genomes, do
 skani search genome1.fa genome2.fa genome2.fa ... -d gtdb_skani_database_ani
 ```
 
-or with a file where every genome file's location is listed on a file:
+or with a file where genomes are listed line-by-line in a file:
 ```
 skani search --ql list_of_genomes.txt -d gtdb_skani_database_ani
 ```
