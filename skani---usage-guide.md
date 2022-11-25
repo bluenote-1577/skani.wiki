@@ -17,14 +17,9 @@ For parameters:
 2. Set `-c` to lower values, e.g. 60, for noisy-long reads (mean identity < 95). The longer + higher identity the reads, the higher `-c` can be.
 3. skani currently loads the entire file into memory instead of processing one read at a time. Consider splitting large sets of reads. 
 
-### Adjusting memory/speed tradeoffs 
+# Adjusting memory/speed tradeoffs 
 
-#### Marker index 
-The ``--marker-index`` option is available for `skani dist` and `skani search`. This loads all marker k-mers into a hash table for constant time filtering. This is turned off if less than 100 query files are input or when using the `--qi` option. Otherwise, it is turned on automatically. 
-
-Building the table can take up to a minute (for large databases), and the table itself is ~10 GB for 65000 genomes with default parameters. Consider changing the `-m` option, which is inversely proportional to the memory of this table, if memory is an issue. 
-
-#### Adjusting c
+## Adjusting c
 If you want skani to run faster, the main parameter to adjust is the `-c` parameter. skani's speed and memory efficiency is inversely proportional to c, so increasing c by 2x means 2x faster and less memory. As a default, c = 120 for ANI and c = 15 for AAI. 
 
 **ANI**: for genomes of ANI > 95%, c can be comfortably made higher up to 200 or even 300, but aligned fraction may get less accurate. 
@@ -33,14 +28,20 @@ If you want skani to run faster, the main parameter to adjust is the `-c` parame
 
 However, decreasing `c` **may not necessarily improve ANI/AAI accuracy for > 85% ANI genomes** since many other default algorithm parameters are designed these default values. Furthermore, increasing c means that distant genomes will no longer be comparable; see the section on **Comparing lower ANI/AAI genomes**. 
 
-### All-to-all comparisons on massive data sets
+## Marker index 
+The ``--marker-index`` option is available for `skani dist` and `skani search`. This loads all marker k-mers into a hash table for constant time filtering. This is turned off if less than 100 query files are input or when using the `--qi` option. Otherwise, it is turned on automatically. 
+
+Building the table can take up to a minute (for large databases), and the table itself is ~10 GB for 65000 genomes with default parameters. Consider changing the `-m` option, which is inversely proportional to the memory of this table, if memory is an issue. 
+
+
+# All-to-all comparisons on massive data sets
 
 `skani triangle` should be used for all-to-all comparisons on reasonably sized data sets. However, it loads all genome indices into memory, so RAM may be an issue. If RAM is an issue, consider: 
 1. Pre-sketch using `skani sketch -l list_of_genomes.txt -o sketched_genomes` and run `skani search -d sketched_genomes -l list_of_genomes -o output` to do slower but low-memory all-to-all comparisons.
 2. Raising the `-c` parameter can help, see the above section on the `-c` parameter. 
 3. Consider raising the parameter `-m` for faster screens. It defaults to 1000 but 2000 is reasonable for most bacterial genomes, but may lose sensitivity on small genomes such as viruses. 
 
-### Comparing lower ANI/AAI genomes. 
+# Comparing lower ANI/AAI genomes. 
 
 skani focuses on ANI/AAI comparisons for genomes with > 85% ANI and > 60% AAI. To get more accurate results for low ANI/AAI values, one should use a lower value for `c`. 
 
@@ -48,7 +49,7 @@ For example, the supplied genome `refs/MN-03.fa` is a Klebsiella Pneumoniae geno
 
 For distant genomes, the aligned fraction output becomes more accurate as `c` gets smaller. However, decreasing `c` may *not necessarily* make high ANI calculations more accurate. Nevertheless, I would not recommend ANI comparisons for genomes with < 75% ANI, and advise using skani's AAI method instead, which is tuned for sensitive comparisons by default.
 
-### Comparing only high ANI/AAI genomes with -s
+# Comparing only high ANI/AAI genomes with -s
 
 The option `-s` controls for an approximate ANI/AAI cutoff. Computations proceed only if the putative ANI (obtained by k-mer max-containment index) is higher than `-s`. By default, this is 0.8 (80%) for ANI and 0.6 (60%) for AAI. 
 
