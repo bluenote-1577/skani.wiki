@@ -30,12 +30,13 @@ find gtdb_genomes_reps_r207/ | grep .fna > gtdb_file_names.txt
 For nucleotide identity (ANI), use 
 
 ```
-skani sketch -l gtdb_file_names.txt -o gtdb_skani_database_ani -t (THREADS)
+skani sketch -l gtdb_file_names.txt -o gtdb_skani_database_ani -t 20
 ```
+where I am using `-t 20` for 20 threads, but feel free to use less if your workstation is limited. 
 
 **NOTE AND WARNING**: For amino acid identity (AAI) instead, use 
 ```
-skani sketch -l gtdb_file_names.txt -o gtdb_skani_database_aai -t (THREADS) --aai
+skani sketch -l gtdb_file_names.txt -o gtdb_skani_database_aai -t 20 --aai
 ```
 - **WARNING**: AAI takes longer to index and the index files are much larger (> 450 GB total), so consider using a smaller database instead for AAI.
 
