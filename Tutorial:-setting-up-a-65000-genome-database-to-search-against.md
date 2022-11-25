@@ -1,5 +1,3 @@
-# Setting up a large bacterial database for searching sequences
-
 The following tutorial shows how to set up a large database for skani to search against. 
 
 Requirements
