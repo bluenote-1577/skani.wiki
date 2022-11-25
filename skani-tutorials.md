@@ -60,21 +60,29 @@ and you should see the results output like
 
 ```
 Ref_file	Query_file	ANI	Align_fraction_query	Align_fraction_reference	ANI_95_percentile	ANI_5_percentile	Ref_name	Query_name
-TODO
+/home/jshaw/scratch/DATABASES/release207_v2/fastani/database/GCF/003/697/165/GCF_003697165.2_genomic.fna.gz	GCF_000005845.2_ASM584v2_genomic.fna.gz	0.9699	0.9116	0.8404	0.9677	0.9722	NZ_CP033092.2 Escherichia coli DSM 30083 = JCM 1649 = ATCC 11775 chromosome, complete genome	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome
 ...
 ...
 ...
 ```
+For more information on the results, see the [README](https://github.com/bluenote-1577/skani/edit/main/README.md). Each line will give some information about the genome that's related to the query (i.e. the E. coli genome we downloaded) That's it!
 
-To redirect the outputs to a file, simply do `skani search GCF_000005845.2_ASM584v2_genomic.fna.gz -d gtdb_skani_database_ani > results_file.tsv` instead. To query multiple genomes, do
+### File input output formats
+
+To redirect the outputs to a file, simply do 
+```
+skani search GCF_000005845.2_ASM584v2_genomic.fna.gz -d gtdb_skani_database_ani > results_file.tsv
+```
+
+instead. To query multiple genomes, do
 
 ```
 skani search genome1.fa genome2.fa genome2.fa ... -d gtdb_skani_database_ani
-
-# OR file with one fasta file location per line
-skani search --ql list_of_genomes.txt -d gtdb_skani_database_ani
 ```
 
-For more information on the results, see the [README](https://github.com/bluenote-1577/skani/edit/main/README.md). That's it!
+or with a file where every genome file's location is listed on a file:
+```
+skani search --ql list_of_genomes.txt -d gtdb_skani_database_ani
+```
 
 
