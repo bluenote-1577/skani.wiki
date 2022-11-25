@@ -66,14 +66,16 @@ Ref_file	Query_file	ANI	Align_fraction_query	Align_fraction_reference	ANI_95_per
 ...
 ```
 
-This only took 6 seconds for my system:
+This only took ~6 seconds for my system and 4.7 GB of memory:
 
 ```
-	Command being timed: "skani search GCF_000005845.2_ASM584v2_genomic.fna.gz -d gtdb_skani_database_ani -t 1"
-	User time (seconds): 4.84
-	System time (seconds): 1.26
-	Percent of CPU this job got: 99%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.11
+Command being timed: "skani search GCF_000005845.2_ASM584v2_genomic.fna.gz -d gtdb_skani_database_ani -t 1"
+User time (seconds): 4.84
+System time (seconds): 1.26
+Percent of CPU this job got: 99%
+Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.11
+...
+Maximum resident set size (kbytes): 4694372
 ```
 
 For more information on the results, see the [README](https://github.com/bluenote-1577/skani/edit/main/README.md). Each line will give some information about the genome that's related to the query (i.e. the E. coli genome we downloaded) That's it!
