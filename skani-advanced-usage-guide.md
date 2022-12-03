@@ -1,5 +1,7 @@
 # ANI calculations for small genomes/reads
 
+IMPORTANT: skani has only been briefly tested with long-reads. If you try using skani for long-reads, I am interested in any feedback or issues you face. 
+
 skani is not necessarily designed for comparing long-reads or small contigs, but it seems to work relatively well for ANI when the reads/contigs are long enough (> 3kb at least). 
 
 - skani can not classify short-reads. Use a taxonomic classifier such as kraken for this.
