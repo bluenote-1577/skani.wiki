@@ -9,7 +9,7 @@ skani is not necessarily designed for comparing long-reads or small contigs, but
 For small contigs or long-reads, here are some suggestions:
 
 1. Make sure to use the `--qi` option for `skani search` or `skani dist` if your contigs/reads are all in one file. 
-2. `skani dist` will be **much** faster than `skani search`, since the bottleneck will be loading genomes into memory. If memory is a bottleneck, try `skani search --keep-refs` for a memory-efficient compromise; this keeps loaded genomes that pass the filter in memory so you don't have to keep reloading the same genomes over again. 
+2. `skani dist` will be **much** faster than `skani search`, since the bottleneck will be loading genomes into memory. If memory is a bottleneck, try `skani search --keep-refs` for a memory-efficient compromise; this keeps loaded genomes that pass the filter in memory so you don't have to reload the same genomes over again. 
 
 For parameters:
 
