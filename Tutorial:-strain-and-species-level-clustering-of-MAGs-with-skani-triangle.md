@@ -6,7 +6,7 @@ In this tutorial we will:
 
 ### Requirements:
 
-1. [skani](https://github.com/bluenote-1577/skani) is installed and the [clustermap_triangle.py](https://github.com/bluenote-1577/skani/blob/main/scripts/clustermap_triangle.py) script is downloaded for visualizing clustering. 
+1. [skani](https://github.com/bluenote-1577/skani) is installed.
 2. Python3 is installed and seaborn, numpy, and scipy are installed. To install, simply run `pip install seaborn numpy scipy`. This is needed to visualize the clustering. 
 3. (Optional) [Mash](https://github.com/marbl/Mash) is installed. 
 4. (Optional) [FastANI](https://github.com/ParBLiSS/FastANI) is installed. 
