@@ -44,7 +44,7 @@ with the `(threads)` replaced by the number of threads you want to use for compu
 
 The output `skani_matrix.txt` is a lower-triangular [phyllip](https://mothur.org/wiki/phylip-formatted_distance_matrix/) matrix that we can process. With 20 threads, this took my workstation about ~4 seconds. Mash took about ~1 second. FastANI takes about ~200 seconds for me, so I would skip this commputation if you don't have enough computing resources. 
 
-The first line uses skani to construct an all-to-all ANI matrix. The second line uses the `--robust` option, which calculates the ANI by trimming off the bottom 90th and upper 10th quantile nucleotide identity estimates; we found this option gives slightly better clusterings, but it biases the ANI upwards. On this particular data set, the clustering looks quite a bit nicer. 
+The first line uses skani to construct an all-to-all ANI matrix. The second line uses the `--robust` option, which calculates the ANI by trimming off the bottom 90th and upper 10th quantile nucleotide identity estimates; we found this option gives slightly better clusterings, but it biases the ANI upwards (e.g. a 99% ANI may appear to be 99.2% for the --robust option). On this particular data set, the robust clustering looks quite a bit nicer. 
 
 
 ## 3. Visualizing the clustered heatmap
