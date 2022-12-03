@@ -5,11 +5,13 @@ skani is not necessarily designed for comparing long-reads or small contigs, but
 - skani can not classify short-reads. Use a taxonomic classifier such as kraken for this.
 - skani can not compare *collections* of short-reads. Use Mash or sourmash for this.
 - skani can not compute AAI for long-reads.
+- skani is much less memory-efficient when querying many sequences (i.e. lots of long-reads)
 
 For small contigs or long-reads, here are some suggestions:
 
 1. Make sure to use the `--qi` option for `skani search` or `skani dist` if your contigs/reads are all in one file. 
-2. `skani dist` will be **much** faster than `skani search`, since the bottleneck will be loading genomes into memory. If memory is a bottleneck, try `skani search --keep-refs` for a memory-efficient compromise; this keeps loaded genomes that pass the filter in memory so you don't have to reload the same genomes over again. 
+2. `skani dist` will be **much** faster than `skani search` if you are using long-reads, since the bottleneck will be loading genomes into memory. 
+3. If memory is a bottleneck, try `skani search --keep-refs` for a memory-efficient compromise; this keeps loaded genomes that pass the filter in memory so you don't have to reload the same genomes over again. 
 
 For parameters:
 
