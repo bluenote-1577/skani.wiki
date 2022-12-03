@@ -5,7 +5,7 @@ skani is not necessarily designed for comparing long-reads or small contigs, but
 - skani can not classify short-reads. Use a taxonomic classifier such as kraken for this.
 - skani can not compare *collections* of short-reads. Use Mash or sourmash for this.
 - skani can not compute AAI for long-reads.
-- skani is much less memory-efficient when querying many sequences (i.e. lots of long-reads)
+- skani is much less memory-efficient when querying many small sequences 
 
 For small contigs or long-reads, here are some suggestions:
 
