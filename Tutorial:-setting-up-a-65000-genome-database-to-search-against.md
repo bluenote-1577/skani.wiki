@@ -5,7 +5,7 @@ Requirements
 * A decent internet connection; we'll be downloading a database of ~60 GB.
 * Around ~120 GB total disk space for constructing a nucleotide database.
 
-We will work with the [GTDB](https://gtdb.ecogenomic.org/) representative database, a large database with > 60,000 genomes. 
+We will work with the [GTDB](https://gtdb.ecogenomic.org/) representative database, a large database with > 65,000 genomes. 
 
 ### 1. Download the GTDB database and unzip it. 
 
