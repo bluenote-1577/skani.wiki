@@ -32,7 +32,7 @@ mash triangle skani-test/2328/* -p (threads) > mash_matrix.txt
 
 #optional if you have FastANI installed
 ls skani-test/2328/* > genome_list.txt
-fastANI --rl genome_list.txt --ql genome_list.txt --matrix -o fastani
+fastANI --rl genome_list.txt --ql genome_list.txt --matrix -o fastani -t (threads)
 
 ```
 
