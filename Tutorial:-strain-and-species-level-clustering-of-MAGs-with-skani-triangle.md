@@ -85,7 +85,7 @@ Mash's ANI estimation is *contingent on genomes being complete*. **Mash's ANI es
 
 It was noted FastANI's original paper that FastANI is most reliable when N50 > 10 kb. This turns out to be an important assumption. 
 
-In this data set, the median N50 is **20375 bp**. There are plenty of MAGs with N50 < 10,000, and FastANI estimates that these MAGs have lower ANI comparisons than they actually do. On MAGs with higher N50, e.g. long-read assembled MAGs, FastANI seems to perform much better.  
+In this data set, the median N50 is **20375 bp**. There are plenty of MAGs with N50 < 10,000, and FastANI estimates that these MAGs have lower ANI comparisons than they actually do. On MAGs with higher N50, e.g. long-read assembled MAGs, FastANI seems to perform much more reasonably and is slightly more accurate than skani on reference-quality genomes. 
 
 ### What is a good "true" clustering? Which clustering is correct?
 
