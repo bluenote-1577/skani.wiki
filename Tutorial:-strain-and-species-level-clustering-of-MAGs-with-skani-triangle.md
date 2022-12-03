@@ -74,9 +74,8 @@ To actually obtain clusters by setting, say, a 99% ANI threshold, look into the 
 
 ## (Optional) 4. Discussion: FastANI vs Mash vs skani ANI matrices
 
-If you also used Mash or FastANI to generate ANI matrices, you'll see that the clustering for Mash, skani, and FastANI are very different on this data set. The exact distance matrices are also shown in Fig. 1 of our paper. 
+If you also used Mash or FastANI to generate ANI matrices, you'll see that the clustering for Mash, skani, and FastANI are very different on this data set. The exact distance matrices are also shown in Fig. 1 of our paper. **Why are the clusterings different?**
 
-**Why are the clusterings different?**
 
 ### Mash has issues with incompleteness
 
