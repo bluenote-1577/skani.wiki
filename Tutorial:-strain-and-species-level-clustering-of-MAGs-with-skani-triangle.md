@@ -79,7 +79,7 @@ If you also used Mash or FastANI to generate ANI matrices, you'll see that the c
 
 ### Mash has issues with incompleteness
 
-Mash's ANI estimation is *contingent on genomes being complete*. **Mash's ANI estimation becomes more biased as the genomes become more incomplete**. This fact has been noted by others before, and we also give a brief theoretical discussion in our paper. See the very good discussion by [dRep](https://drep.readthedocs.io/en/latest/choosing_parameters.html#importance-of-genome-completeness) on why Mash has issues with incomplete genomes. 
+Mash's ANI estimation is *contingent on genomes being complete*. **Mash's ANI estimation becomes more biased as the genomes become more incomplete**. This fact has been noted by others before, and we also give a brief theoretical discussion in our paper. See the very good discussion by [dRep](https://drep.readthedocs.io/en/latest/choosing_parameters.html#importance-of-genome-completeness) on why Mash has issues with incomplete genomes. On reference-quality genomes, Mash performs quite reasonably. 
 
 ### FastANI has issues with low N50
 
