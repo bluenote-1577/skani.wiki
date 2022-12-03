@@ -60,7 +60,7 @@ and you should see the results output like
 
 ```
 Ref_file	Query_file	ANI	Align_fraction_query	Align_fraction_reference	Ref_name	Query_name
-gtdb_genomes_reps_r207/GCF/003/697/165/GCF_003697165.2_genomic.fna.gz	GCF_000005845.2_ASM584v2_genomic.fna.gz	0.9699	0.9116	0.8404	NZ_CP033092.2 Escherichia coli DSM 30083 = JCM 1649 = ATCC 11775 chromosome, complete genome	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome
+gtdb_genomes_reps_r207/GCF/003/697/165/GCF_003697165.2_genomic.fna.gz	GCF_000005845.2_ASM584v2_genomic.fna.gz	0.9705	0.9056	0.8349	NZ_CP033092.2 Escherichia coli DSM 30083 = JCM 1649 = ATCC 11775 chromosome, complete genome	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome
 ...
 ```
 
@@ -68,10 +68,10 @@ The output is sorted by closest reference to the query, so the closest E. coli g
 
 ```
 ANI	Align_fraction_query	Align_fraction_reference
-0.9699	0.9116	0.8404
+0.9705	0.9056	0.8349
 ```
 
-tell us that the ANI between these two genomes are 96.99%, the query E. coli had 91.16% of its genome aligned, the reference genome had 84.04% of its genome aligned. 
+tell us that the ANI between these two genomes are 97.05%, the query E. coli had 90.56% of its genome covered by alignments, the reference genome had 83.49% of its genome covered by alignments. 
 
 This only took ~6 seconds for my system and 4.7 GB of memory:
 
