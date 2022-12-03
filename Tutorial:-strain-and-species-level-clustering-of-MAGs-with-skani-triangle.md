@@ -1,4 +1,8 @@
-In this tutorial, we will go through a basic introduction to clustering MAGs (or genomes) using skani. 
+In this tutorial we will:
+
+1. show how to use skani to compute all-to-all ANIs
+2. use a script to cluster and visualize the ANI matrix
+3. (Optional) show that Mash and FastANI have issues on this data set
 
 ### Requirements:
 
@@ -84,8 +88,10 @@ It was noted FastANI's original paper that FastANI is most reliable when N50 > 1
 
 In this data set, the median N50 is **20375 bp**. There are plenty of MAGs with N50 < 10,000, and FastANI estimates that these MAGs have lower ANI comparisons than they actually do. On MAGs with higher N50, e.g. long-read assembled MAGs, FastANI seems to perform much better.  
 
-### What is a good "true" clustering?
+### What is a good "true" clustering? Which clustering is correct?
 
-We argue in our paper that for high-ANI computations, ANIm (a mummer based ANI method), available in the [pyani](https://pyani.readthedocs.io/en/latest/) package seems to perform the best. This is because mummer is a relatively robust alignment method (for high ANI genomes) and is length agnostic. We showed that skani's clustering correlates much better with ANIm's in the paper, which is what we expect from the qualitative outputs. However, ANIm takes about ~400 times longer than skani to run. 
+We argue in our paper that for high-ANI computations, ANIm (a mummer based ANI method), available in the [pyani](https://pyani.readthedocs.io/en/latest/) package seems to perform the best. This is because mummer is a relatively robust alignment method (for high ANI genomes) and is length agnostic. 
+
+We showed that skani's clustering correlates much better with ANIm's in the paper via cophenetic correlation, quantifying our qualitative observations. However, ANIm takes about ~400 times longer than skani to run. 
 
 
