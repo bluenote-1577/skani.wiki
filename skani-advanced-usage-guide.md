@@ -9,16 +9,14 @@ skani is not necessarily designed for comparing long-reads or small contigs, but
 For small contigs or long-reads, here are some suggestions:
 
 1. Make sure to use the `--qi` option for `skani search` or `skani dist` if your contigs/reads are all in one file. 
-2. `skani dist` will be **much** faster than `skani search`, since the bottleneck will be loading genomes into memory. 
-3. try `skani search --keep-refs` for a compromise; this keeps loaded genomes in memory so you don't have to keep reloading
-the same genomes over again. 
+2. `skani dist` will be **much** faster than `skani search`, since the bottleneck will be loading genomes into memory. If memory is a bottleneck, try `skani search --keep-refs` for a memory-efficient compromise; this keeps loaded genomes that pass the filter in memory so you don't have to keep reloading the same genomes over again. 
 
 For parameters:
 
 1. The default marker size `-m` is set to 1000, so we take one marker per every 1000 k-mers. A good rule of thumb is that you want at least 20 markers on average, so set `-m` < avg_read_length / 20. 
 2. Set `-c` to lower values, e.g. 60 for less accurate reads. The longer + higher identity the reads, the higher `-c` can be.
 3. skani currently loads each query file entirely into memory instead of processing one read at a time. Consider splitting large sets of reads. 
-4. Setting `-s` to higher values, e.g. `-s 0.92` is strongly recommended, otherwise you will get many spurious matches. 
+4. Setting `-s` to higher values, e.g. `-s 0.92` is strongly recommended if using the `--keep-refs option`, otherwise you will get many spurious matches. 
 
 # Adjusting memory/speed tradeoffs 
 
