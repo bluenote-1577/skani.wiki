@@ -35,6 +35,9 @@ The ``--marker-index`` option is available for `skani dist` and `skani search`. 
 
 Building the table can take up to a minute (for large databases), and the table itself is ~10 GB for 65000 genomes with default parameters. Consider changing the `-m` option, which is inversely proportional to the memory of this table, if memory is an issue. 
 
+## keep-refs
+
+For `skani search`, the `--keep-refs` option keeps genomes that pass the first approximate ANI filter (see the "Comparing only high ANI genomes with -s" section below) in memory and _does not discard these genomes from RAM_. This option is useful if you're comparing many sequences that come from the same reference, so you can avoid reloading the reference for each query, but may spike memory usage. 
 
 # All-to-all comparisons on massive data sets
 
