@@ -2,11 +2,10 @@
 
 IMPORTANT: skani has only been briefly tested with long-reads. If you try using skani for long-reads, I would be very interested in hearing about the issues you face or how your results are. 
 
-skani is not necessarily designed for comparing long-reads or small contigs, but it seems to work relatively well for ANI when the reads/contigs are long enough (> 3kb at least). 
+skani is not necessarily designed for comparing long-reads or very small contigs, but it seems to work relatively well for ANI when the reads/contigs are long enough (> 3kb at least). 
 
 - skani can not classify short-reads. Use a taxonomic classifier such as kraken for this.
 - skani can not compare *collections* of short-reads. Use Mash or sourmash for this.
-- skani can not compute AAI for long-reads.
 - skani is much less memory-efficient when querying many small sequences 
 
 For small contigs or long-reads, here are some suggestions:
@@ -25,13 +24,11 @@ For parameters:
 # Adjusting memory/speed tradeoffs 
 
 ## Adjusting c
-If you want skani to run faster, the main parameter to adjust is the `-c` parameter. skani's speed and memory efficiency is inversely proportional to c, so increasing c by 2x means 2x faster and less memory. As a default, c = 120 for ANI and c = 15 for AAI. 
+If you want skani to run faster, the main parameter to adjust is the `-c` parameter. skani's speed and memory efficiency is inversely proportional to c, so increasing c by 2x means 2x faster and less memory. As a default, c = 120. 
 
-**ANI**: for genomes of ANI > 95%, c can be comfortably made higher up to 200 or even 300, but aligned fraction may get less accurate. 
+For genomes of ANI > 95%, c can be comfortably made higher up to 200 or even 300, but aligned fraction may get less accurate. 
 
-**AAI**: for genomes of AAI > 65%, c can be made up to 30 and still relatively accurate. Results degrade a bit after c gets past 40. 
-
-However, decreasing `c` **may not necessarily improve ANI/AAI accuracy for > 85% ANI genomes** since many other default algorithm parameters are designed these default values. Furthermore, increasing c means that distant genomes will no longer be comparable; see the section on **Comparing lower ANI/AAI genomes**. 
+However, decreasing `c` **may not necessarily improve ANI accuracy for > 85% ANI genomes** since many other default algorithm parameters are designed these default values. Furthermore, increasing c means that distant genomes will no longer be comparable; see the section on **Comparing lower ANI genomes**. 
 
 ## Marker index 
 The ``--marker-index`` option is available for `skani dist` and `skani search`. This loads all marker k-mers into a hash table for constant time filtering. This is turned off if less than 100 query files are input or when using the `--qi` option. Otherwise, it is turned on automatically. 
@@ -46,20 +43,20 @@ Building the table can take up to a minute (for large databases), and the table 
 2. Raising the `-c` parameter can help, see the above section on the `-c` parameter. 
 3. Consider raising the parameter `-m` for faster screens. It defaults to 1000 but 2000 is reasonable for most bacterial genomes, but may lose sensitivity on small genomes such as viruses. 
 
-# Comparing lower ANI/AAI genomes. 
+# Comparing lower ANI genomes. 
 
-skani focuses on ANI/AAI comparisons for genomes with > 85% ANI and > 60% AAI. To get more accurate results for low ANI/AAI values, one should use a lower value for `c`. 
+skani's ANI calculations are the most accurate for genomes with > 85% ANI. To get more accurate results for low ANI values, one should use a lower value for `c`. 
 
 For example, the supplied genome `refs/MN-03.fa` is a Klebsiella Pneumoniae genome, and running ``skani dist refs/MN-03.fa refs/e.coli-K12.fa`` returns nothing because the two genomes do not have a good enough alignment. However, ``skani dist refs/MN-03.fa refs/e.coli-K12.fa -c 30`` returns an ANI estimate of ~79%. 
 
-For distant genomes, the aligned fraction output becomes more accurate as `c` gets smaller. However, decreasing `c` may *not necessarily* make high ANI calculations more accurate. Nevertheless, I would not recommend ANI comparisons for genomes with < 75% ANI, and advise using skani's AAI method instead, which is tuned for sensitive comparisons by default.
+For distant genomes, the aligned fraction output becomes more accurate as `c` gets smaller. However, decreasing `c` may *not necessarily* make high ANI calculations more accurate. Nevertheless, I would not recommend ANI comparisons for genomes with < 75% ANI using skani. 
 
-# Comparing only high ANI/AAI genomes with -s
+# Comparing only high ANI genomes with -s
 
-The option `-s` controls for an approximate ANI/AAI cutoff. Computations proceed only if the putative ANI (obtained by k-mer max-containment index) is higher than `-s`. By default, this is 0.8 (80%) for ANI and 0.6 (60%) for AAI. 
+The option `-s` controls for an approximate ANI cutoff. Computations proceed only if the putative ANI (obtained by k-mer max-containment index) is higher than `-s`. By default, this is 0.8 (80%) for ANI.  
 
 You can use a higher value of `-s` if you're only interested in comparing more similar strains. 
 
 This cutoff is only **approximate**. If the true predicted ANI is greater than `-s`, but the putative is smaller than `-s`, the calculation *does not proceed*. Therefore, too high `-s` and you'll lose sensitivity. The reverse also holds: a putative ANI can be greater than `-s` but the true predicted can be less than `-s`, in which case calculation still proceeds.
 
-We don't recommend a lower value of `-s` unless you know what you're doing, since ANI/AAI calculations under 80%/60% will be bad with default parameters.
+We don't recommend a lower value of `-s` unless you know what you're doing, since ANI calculations under 80% will be bad with default parameters.
