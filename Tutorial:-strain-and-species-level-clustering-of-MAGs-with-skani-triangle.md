@@ -1,4 +1,4 @@
-In this tutorial we will:
+In this tutorial we will use skani to **visualize strain level community structure in MAGs*. We will:
 
 1. show how to use skani to compute all-to-all ANIs
 2. use a script to cluster and visualize the ANI matrix
