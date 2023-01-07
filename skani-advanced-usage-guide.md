@@ -17,7 +17,7 @@ For small contigs or long-reads, here are some suggestions:
 For parameters:
 
 1. The default marker size `-m` is set to 1000, so we take one marker per every 1000 k-mers. A good rule of thumb is that you want at least 20 markers on average, so set `-m` < avg_read_length / 20. 
-2. Set `-c` to lower values, e.g. 60 for less accurate reads. The longer + higher identity the reads, the higher `-c` can be.
+2. Consider setting `-c` to lower values, e.g. 60, for less accurate reads. The longer + higher identity the reads, the higher `-c` can be.
 3. skani currently loads each query file entirely into memory instead of processing one read at a time. Consider splitting large sets of reads. 
 4. Setting `-s` to higher values, e.g. `-s 0.92` is strongly recommended if using the `--keep-refs option`, otherwise you will get many spurious matches. 
 
