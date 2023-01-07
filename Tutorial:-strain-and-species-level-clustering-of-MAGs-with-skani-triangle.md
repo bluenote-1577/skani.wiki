@@ -90,8 +90,8 @@ In this data set, the median N50 is **20375 bp**. There are plenty of MAGs with 
 
 ### What is a good "true" clustering? Which clustering is correct?
 
-We argue in our paper that for high-ANI computations, ANIm (a mummer based ANI method), available in the [pyani](https://pyani.readthedocs.io/en/latest/) package seems to perform the best. This is because mummer is a relatively robust alignment method (for high ANI genomes) and is length agnostic. However, ANIm takes about ~400 times longer than skani to run.
+We argue in our paper that for high-ANI computations, ANIm (a mummer based ANI method), available in the [pyani](https://pyani.readthedocs.io/en/latest/) package seems to perform the best. This is because mummer is a relatively robust alignment method (for high ANI genomes) and is length agnostic. However, ANIm takes anywhere from 500 - 1000 times longer than skani to run.
 
-We showed that skani's clustering correlates much better with ANIm's in the paper via cophenetic correlation, quantifying our qualitative observations.  
+We also showed that skani's clustering correlates much better with ANIm's in the paper via cophenetic correlation, quantifying our qualitative observations.  
 
 
