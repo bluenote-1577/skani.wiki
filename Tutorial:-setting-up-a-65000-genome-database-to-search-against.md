@@ -25,6 +25,8 @@ to do a bit of work. We can run the following to collect all genomes locations i
 find gtdb_genomes_reps_r207/ | grep .fna > gtdb_file_names.txt
 ```
 
+The above command puts all reference genomes into a file, with each line containing one reference genome file. 
+
 ### 3. Use `skani sketch` to index the database. 
 
 For nucleotide identity (ANI), use 
@@ -50,11 +52,11 @@ Now we can simply search against the database using
 skani search GCF_000005845.2_ASM584v2_genomic.fna.gz -d gtdb_skani_database_ani
 ```
 
-and you should see the results output like
+and you should see the results output like (depending on the version of skani used)
 
 ```
 Ref_file	Query_file	ANI	Align_fraction_query	Align_fraction_reference	Ref_name	Query_name
-gtdb_genomes_reps_r207/GCF/003/697/165/GCF_003697165.2_genomic.fna.gz	GCF_000005845.2_ASM584v2_genomic.fna.gz	0.9705	0.9056	0.8349	NZ_CP033092.2 Escherichia coli DSM 30083 = JCM 1649 = ATCC 11775 chromosome, complete genome	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome
+gtdb_genomes_reps_r207/GCF/003/697/165/GCF_003697165.2_genomic.fna.gz	GCF_000005845.2_ASM584v2_genomic.fna.gz	97.05	90.56	83.49	NZ_CP033092.2 Escherichia coli DSM 30083 = JCM 1649 = ATCC 11775 chromosome, complete genome	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome
 ...
 ```
 
@@ -62,7 +64,7 @@ The output is sorted by closest reference to the query, so the closest E. coli g
 
 ```
 ANI	Align_fraction_query	Align_fraction_reference
-0.9705	0.9056	0.8349
+97.05	90.56	83.49
 ```
 
 tell us that the ANI between these two genomes are 97.05%, the query E. coli had 90.56% of its genome covered by alignments, the reference genome had 83.49% of its genome covered by alignments. The exact numbers may differ depending on which version of skani is used.
