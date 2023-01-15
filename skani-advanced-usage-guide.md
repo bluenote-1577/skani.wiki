@@ -48,7 +48,9 @@ For `skani search`, the `--keep-refs` option keeps genomes that pass the first a
 
 # Comparing lower ANI genomes. 
 
-skani's ANI calculations are the most accurate for genomes with > 85% ANI. To get more accurate results for low ANI values, one should use a lower value for `c` and `s`. 
+skani's ANI calculations are the most accurate for genomes with > 85% ANI, although with default parameters results down to 82% ANI will usually be shown. We only output results where the aligned fraction for either the query or the reference is > 15% by default. This can be changed with the `--min-af` option, but **low aligned fraction results are not accurate**.
+
+To get more accurate results for low ANI values, one should use a lower value for `c` and `s`, and then possibly adjust the `--min-af` option.
 
 For example, the supplied genome `refs/MN-03.fa` is a Klebsiella Pneumoniae genome, and running ``skani dist refs/MN-03.fa refs/e.coli-K12.fa`` returns nothing because the two genomes do not have a good enough alignment. However, ``skani dist refs/MN-03.fa refs/e.coli-K12.fa -c 30 -s 75`` returns an ANI estimate of ~79%. 
 
