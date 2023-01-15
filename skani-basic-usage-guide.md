@@ -12,7 +12,7 @@ skani dist sketch_folder/genome1.fa.sketch sketch_folder/genome2.fa.sketch
 
 The `.sketch` files can be used as faster drop-in substitutes for fasta files. 
 
-A special file `markers.bin` is also constructed and used specifically for the `search` command. 
+A special file `markers.bin` is also constructed and used specifically for the `search` command. *Modifying the output folder may invalidate the `search` command.*
 
 
 ## skani dist - simple ANI calculation
