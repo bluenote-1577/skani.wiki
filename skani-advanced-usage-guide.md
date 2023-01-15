@@ -24,7 +24,7 @@ For parameters:
 # Adjusting memory/speed tradeoffs 
 
 ## Adjusting c
-If you want skani to run faster, the main parameter to adjust is the `-c` parameter. skani's speed and memory efficiency is inversely proportional to c, so increasing c by 2x means 2x faster and less memory. As a default, c = 120. 
+If you want skani to run faster, the main parameter to adjust is the `-c` parameter. skani's speed and memory efficiency is inversely proportional to c, so increasing c by 2x means 2x faster and less memory. As a default, c = 125. 
 
 For genomes of ANI > 95%, c can be comfortably made higher up to 200 or even 300, but aligned fraction may get less accurate. 
 
@@ -48,9 +48,9 @@ For `skani search`, the `--keep-refs` option keeps genomes that pass the first a
 
 # Comparing lower ANI genomes. 
 
-skani's ANI calculations are the most accurate for genomes with > 85% ANI. To get more accurate results for low ANI values, one should use a lower value for `c`. 
+skani's ANI calculations are the most accurate for genomes with > 85% ANI. To get more accurate results for low ANI values, one should use a lower value for `c` and `s`. 
 
-For example, the supplied genome `refs/MN-03.fa` is a Klebsiella Pneumoniae genome, and running ``skani dist refs/MN-03.fa refs/e.coli-K12.fa`` returns nothing because the two genomes do not have a good enough alignment. However, ``skani dist refs/MN-03.fa refs/e.coli-K12.fa -c 30`` returns an ANI estimate of ~79%. 
+For example, the supplied genome `refs/MN-03.fa` is a Klebsiella Pneumoniae genome, and running ``skani dist refs/MN-03.fa refs/e.coli-K12.fa`` returns nothing because the two genomes do not have a good enough alignment. However, ``skani dist refs/MN-03.fa refs/e.coli-K12.fa -c 30 -s 75`` returns an ANI estimate of ~79%. 
 
 For distant genomes, the aligned fraction output becomes more accurate as `c` gets smaller. However, decreasing `c` may *not necessarily* make high ANI calculations more accurate. Nevertheless, I would not recommend ANI comparisons for genomes with < 75% ANI using skani. 
 
