@@ -6,9 +6,6 @@ skani sketch genome1.fa genome2.fa ... -o sketch_folder -t 20
 
 # use sketch file for computation
 skani dist sketch_folder/genome1.fa.sketch sketch_folder/genome2.fa.sketch
-
-# estimate confidence interval by bootstrapping
-skani dist --ci sketch_folder/genome1.fa.sketch sketch_folder/genome2.fa.sketch
 ```
 
 `sketch` computes the sketch (a.k.a index) of a genome and stores it in a new folder. For each file `genome.fa`,  the new file `sketch_folder/genome.fa.sketch` is created. 
@@ -26,6 +23,9 @@ skani dist --qi -q query1.fa -r ref1.fa
 
 # use lists of fastas, one line per fasta
 skani dist --rl ref_list.txt --ql query_list.txt
+
+# estimate confidence interval
+skani dist --ci sketch_folder/genome1.fa.sketch sketch_folder/genome2.fa.sketch
 ```
 
 `dist` computes ANI between all queries and all references. `dist` loads all reference and query genomes into memory. 
