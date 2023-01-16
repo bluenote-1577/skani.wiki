@@ -6,6 +6,9 @@ skani sketch genome1.fa genome2.fa ... -o sketch_folder -t 20
 
 # use sketch file for computation
 skani dist sketch_folder/genome1.fa.sketch sketch_folder/genome2.fa.sketch
+
+# estimate confidence interval by bootstrapping
+skani dist sketch_folder/genome1.fa.sketch sketch_folder/genome2.fa.sketch --ci
 ```
 
 `sketch` computes the sketch (a.k.a index) of a genome and stores it in a new folder. For each file `genome.fa`,  the new file `sketch_folder/genome.fa.sketch` is created. 
