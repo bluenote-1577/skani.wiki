@@ -1,3 +1,18 @@
+# Adjusting memory/speed/accuracy tradeoffs 
+
+## Accuracy with the -c parameter
+
+We found that skani's default ANI estimation can be slightly biased upwards by 0.1-0.3 ANI at times. E.g. ANIm may say 98.6%, but skani says 98.9%. If you're trying to compare MAGs at a higher precision, consider lowering the value of `-c`. We found that `-c 30` works relatively well. This will make skani approximately 4 times slower, though. 
+
+It is important to remember that skani is still a noisier algorithm relative to an actual base-level alignment algorithm, so if you want the most precise and accurate measurements, consider using a mummer based method like ANIm. 
+
+## Speed tradeoffs with the -c parameter
+
+If you want skani to run faster, the main parameter to adjust is the `-c` parameter. skani's speed and memory efficiency is inversely proportional to c, so increasing c by 2x means 2x faster and less memory. As a default, c = 125. 
+
+For genomes of ANI > 95%, c can be comfortably made higher up to 200 or even 300, but aligned fraction may get less accurate. 
+
+
 # ANI calculations for small genomes/reads
 
 IMPORTANT: skani has only been briefly tested with long-reads. If you try using skani for long-reads, I would be very interested in hearing about the issues you face or how your results are. 
@@ -21,14 +36,7 @@ For parameters:
 3. skani currently loads each query file entirely into memory instead of processing one read at a time. Consider splitting large sets of reads. 
 4. Setting `-s` to higher values, e.g. `-s 92` is strongly recommended if using the `--keep-refs option`, otherwise you will get many spurious matches. 
 
-# Adjusting memory/speed tradeoffs 
-
-## Adjusting c
-If you want skani to run faster, the main parameter to adjust is the `-c` parameter. skani's speed and memory efficiency is inversely proportional to c, so increasing c by 2x means 2x faster and less memory. As a default, c = 125. 
-
-For genomes of ANI > 95%, c can be comfortably made higher up to 200 or even 300, but aligned fraction may get less accurate. 
-
-However, decreasing `c` **may not necessarily improve ANI accuracy for > 85% ANI genomes** since many other default algorithm parameters are designed these default values. Furthermore, increasing c means that distant genomes will no longer be comparable; see the section on **Comparing lower ANI genomes**. 
+# Indexing 
 
 ## Marker index 
 The ``--marker-index`` option is available for `skani dist` and `skani search`. This loads all marker k-mers into a hash table for constant time filtering. This is turned off if less than 100 query files are input or when using the `--qi` option. Otherwise, it is turned on automatically. 
