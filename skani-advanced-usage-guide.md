@@ -1,6 +1,6 @@
 # Adjusting memory/speed/accuracy tradeoffs 
 
-## Accuracy with the -c parameter
+## skani bias and accuracy with the -c parameter
 
 We found that skani's default ANI estimation can be slightly biased upwards by 0.1-0.3 ANI at times. E.g. ANIm may say 98.6%, but skani says 98.9%. If you're trying to compare MAGs at a higher precision, consider lowering the value of the -c parameter. This may sometimes give a more accurate estimate (but not always). We found that `-c 30` works relatively well. This will make skani approximately 4 times slower, though. 
 
