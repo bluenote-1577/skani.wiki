@@ -10,7 +10,7 @@ It is important to remember that skani is still a noisier algorithm than an actu
 
 If you want skani to run faster, the main parameter to adjust is the `-c` parameter. skani's speed and memory efficiency is inversely proportional to c, so increasing c by 2x means 2x faster and less memory. As a default, c = 125. 
 
-For genomes of ANI > 95%, c can be comfortably made higher up to 200 or even 300, but aligned fraction may get less accurate. 
+For nice genomes of ANI > 95% (> 10kb N50, not too fragmented), c can be comfortably made higher up to 200 or even 300, but aligned fraction may get less accurate. 
 
 
 # ANI calculations for small genomes/reads
