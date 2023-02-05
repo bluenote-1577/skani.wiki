@@ -29,7 +29,7 @@ skani dist --ci sketch_folder/genome1.fa.sketch sketch_folder/genome2.fa.sketch
 ```
 
 `dist` computes ANI between all queries and all references. `dist` loads all reference and query genomes into memory. 
-If you're searching against a database, `search` can use much less memory (see below). With default settings, the entire GTDB database (65000 bacterial genomes) takes about 95 GB of memory to store in memory. 
+If you're searching against a database, `search` can use much less memory (see below). With default settings, the entire GTDB database (65000 bacterial genomes) takes about 95 GB of RAM with `dist`. 
 
 ## skani search - memory-efficient ANI database queries
 
