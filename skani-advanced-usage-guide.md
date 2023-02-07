@@ -2,17 +2,17 @@
 
 ## skani bias, accuracy, and AF with the -c parameter
 
-We found that skani's default ANI estimation can be slightly biased upwards by 0.1-0.3 ANI at times. If unbiased estimates are important, consider lowering the value of the -c parameter. This may sometimes give a more accurate estimate (but not always). We found that `-c 30` works relatively well. This will make skani approximately 4 times slower, though. 
+We found that skani's default ANI estimation can be slightly biased upwards by 0.1-0.3 ANI in certain ranges. If unbiased estimates are important, consider lowering the value of the -c parameter. This sometimes gives a more accurate estimate (but not always). We found that `-c 30` works relatively well. This will make skani approximately 4 times slower, though. 
 
-We also found that lowering the -c parameter makes the AF calculation more accurate, so consider this if AF is something you care about. 
+We found that lowering the -c parameter makes the AF calculation more accurate, so consider this if AF is something you care about. 
 
 It is important to remember that skani is still a noisier algorithm than an actual base-level alignment algorithm, so if you want the most precise and accurate measurements, consider using a mummer based method like ANIm. 
 
 ## Speed tradeoffs with the -c parameter
 
-If you want skani to run faster, the main parameter to adjust is the `-c` parameter. skani's speed and memory efficiency is inversely proportional to c, so increasing c by 2x means 2x faster and less memory. As a default, c = 125. 
+If you want skani to run faster, the main parameter to adjust is the `-c` parameter. skani's speed and memory efficiency are inversely proportional to c, so increasing c by 2x means 2x faster and less memory. As a default, c = 125. 
 
-For nice genomes of ANI > 95% (> 10kb N50, not too fragmented), c can be comfortably made higher up to 200 or even 300. ANI will get slightly less accurate (and biased upwards), but aligned fraction may much less accurate. 
+For nice genomes of ANI > 95% (> 10kb N50, not too fragmented), c can be comfortably made higher up to 200 or even 300. ANI will get slightly less accurate (and biased upwards), but aligned fraction may be much less accurate. 
 
 # ANI calculations for small genomes/reads
 
