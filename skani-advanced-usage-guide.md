@@ -14,6 +14,14 @@ If you want skani to run faster, the main parameter to adjust is the `-c` parame
 
 For nice genomes of ANI > 95% (> 10kb N50, not too fragmented), c can be comfortably made higher up to 200 or even 300. ANI will get slightly less accurate (and biased upwards), but aligned fraction may be much less accurate. 
 
+# ANI debiasing by trained regression
+
+Since v0.1.0, skani outputs a more accurate ANI by debiasing an initial ANI estimate using a trained regression model. This model is trained on bacterial MAGs, but it seems to work quite well on even complete genomes, and eukaryotes as well. 
+
+The debiasing step is turned on when the genomes are large enough or if `c >= 70`. The default parameters enable the debiasing step. We've found that this step is helpful most of the time, but turning off ANI debiasing using the `--no-learned-ani` command may be beneficial in edge cases. 
+
+Let us know if you find that the debiasing procedure is giving weird results, as this feature is still quite new. 
+
 # ANI calculations for small genomes/reads
 
 IMPORTANT: skani has only been briefly tested with long-reads. If you try using skani for long-reads, I would be very interested in hearing about the issues you face or how your results are. 
