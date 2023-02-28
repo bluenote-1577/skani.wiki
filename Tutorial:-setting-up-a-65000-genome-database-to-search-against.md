@@ -29,7 +29,7 @@ The above command puts all reference genomes into a file, with each line contain
 
 ### 3. Use `skani sketch` to index the database. 
 
-For nucleotide identity (ANI), use 
+To construct the database called `gtdb_skani_database_ani`, use 
 
 ```
 skani sketch -l gtdb_file_names.txt -o gtdb_skani_database_ani -t 20
@@ -38,7 +38,7 @@ where I am using `-t 20` for 20 threads, but feel free to use less if your works
 
 ### 4. Use `skani search` for low-memory and ultra-fast search
 
-The database is now available at gtdb_skani_database_ani. Let's try searching against it.
+The database is now available in the folder `gtdb_skani_database_ani`. Let's try searching against it.
 
 First, we'll download an E. coli K12 genome
 
@@ -52,7 +52,7 @@ Now we can simply search against the database using
 skani search GCF_000005845.2_ASM584v2_genomic.fna.gz -d gtdb_skani_database_ani
 ```
 
-and you should see the results output like (depending on the version of skani used)
+and you should see the following output (numbers differ slightly depending on the version of skani used)
 
 ```
 Ref_file	Query_file	ANI	Align_fraction_query	Align_fraction_reference	Ref_name	Query_name
@@ -60,7 +60,7 @@ gtdb_genomes_reps_r207/GCF/003/697/165/GCF_003697165.2_genomic.fna.gz	GCF_000005
 ...
 ```
 
-The output is sorted by closest reference to the query, so the closest E. coli genome in the database is given by the first line. Each column of the output gives some information. The name of the reference organism is given by the second last column, which is E. coli DSM 30083. The columns
+The output is sorted by the closest ANI reference to the query, so the closest E. coli genome in the database is given by the first line. Each column of the output gives some information. The name of the reference organism is given by the second last column, which is E. coli DSM 30083. The columns
 
 ```
 ANI	Align_fraction_query	Align_fraction_reference
