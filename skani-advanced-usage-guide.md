@@ -53,8 +53,10 @@ For parameters:
 
 # Indexing 
 
-## Marker index 
-The ``--marker-index`` option is available for `skani dist` and `skani search`. This loads all marker k-mers into a hash table for constant time filtering. This is turned off if less than 100 query files are input or when using the `--qi` option. Otherwise, it is turned on automatically. 
+## Marker index (inverted index)
+The ``--marker-index`` option is available for `skani dist` and `skani search`. This loads all marker k-mers into a hash table for constant time filtering. This is turned off if less than 100 query files are input and the `--qi` option is not enabled. Otherwise, it is turned on automatically. 
+
+Importantly, if `--marker-index` is enabled, whether automatically (i.e. > 100 query genomes or `--qi` is enabled) or not, make sure your genomes (or contigs if using `--qi`) have enough marker k-mers available, otherwise the genomes/contigs may get filtered out. By default, `-m` is 1000, so there is 1 marker per 1000 bases. We advise having at least 20 markers per genome, so consider decreasing `-m` is you're using `--qi` with small contigs. 
 
 Building the table can take up to a minute (for large databases), and the table itself is ~10 GB for 65000 genomes with default parameters. Consider changing the `-m` option, which is inversely proportional to the memory of this table, if memory is an issue. 
 
