@@ -4,9 +4,13 @@
 
 **NOTE: since v0.1.0, skani now has a debiasing step, which makes ANI estimates more accurate within the ranges of ~92-98% ANI for prokaryotic MAGs. See "ANI debiasing by trained regression" below**.
 
-We found that skani's default ANI estimation can be slightly biased upwards by 0.1-0.3 ANI in certain ranges and for eukaryotic MAGs. If unbiased estimates are important, consider lowering the value of the -c parameter. This sometimes gives a more accurate estimate (but not always). We found that `--slow`, which is an alias for `-c 30`, works relatively well. This will make skani approximately 4 times slower, though. 
+We found that skani's default ANI estimation can be slightly biased upwards by 0.1-0.3 ANI in certain ranges and for eukaryotic MAGs. If unbiased estimates are important, consider playing around with the value of the -c parameter. 
 
-We found that lowering the -c parameter makes the AF calculation more accurate, so consider this if AF is something you care about. 
+1. Lowering `-c` **sometimes** gives a more accurate estimate, but not always. In fact, there are cases where it gives a **worse estimate**.
+
+2. However, we found that lowering the -c parameter **almost always** makes the AF calculation more accurate, so consider this if AF is something you care about. 
+
+We found that `--slow`, which is an alias for `-c 30`, works relatively well. This will make skani approximately 4 times slower, though. 
 
 It is important to remember that skani is still a noisier algorithm than an actual base-level alignment algorithm, so if you want the most precise and accurate measurements, consider using a mummer based method like ANIm. 
 
