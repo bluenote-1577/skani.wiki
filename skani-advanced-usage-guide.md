@@ -8,7 +8,7 @@ We found that skani's default ANI estimation can be slightly biased upwards in c
 
 1. Lowering `-c` **sometimes** gives a more accurate estimate, but not always. In fact, there are cases where it gives a **worse estimate**.
 
-2. However, we found that lowering the -c parameter **almost always** makes the AF calculation more accurate, so consider this if AF is something you care about. For default c = 125, AF gets less accurate as ANI decreases -- I would not trust the AF for ANI < 90% with default -c. 
+2. However, we found that lowering the -c parameter **almost always** makes the AF calculation more accurate, so consider this if AF is something you care about. For default c = 125, AF gets less accurate as ANI decreases; **you should probably lower -c for ANI < 90% to get accurate AFs**. 
 
 We found that `--slow`, which is an alias for `-c 30`, works relatively well for AF, and **sometimes** for ANI. This will make skani approximately 4 times slower, though. 
 
