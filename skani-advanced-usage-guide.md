@@ -4,7 +4,7 @@
 
 **NOTE: since v0.1.0, skani now has a debiasing step, which makes ANI estimates more accurate within the ranges of ~92-98% ANI for prokaryotic MAGs. See "ANI debiasing by trained regression" below**.
 
-We found that skani's default ANI estimation can be slightly biased upwards in certain ranges and for eukaryotic MAGs. See the extended figures in our data for more insight on skani's ANI estimate as a function of true ANI. 
+We found that skani's default ANI estimation can be slightly biased upwards in certain ranges and for eukaryotic MAGs. See the extended figures in our paper for more insight on skani's ANI estimate as a function of true ANI. 
 
 1. Lowering `-c` **sometimes** gives a more accurate estimate, but not always. In fact, there are cases where it gives a **worse estimate**.
 
