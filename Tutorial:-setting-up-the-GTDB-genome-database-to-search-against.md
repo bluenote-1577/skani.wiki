@@ -1,11 +1,16 @@
 **UPDATE, April 28 2023: the gtdb database has recently been updated to r214 -- it now has 85,205 genomes.**
 
-The following tutorial shows how to set up a large database for skani to search against (> 80,000 genomes!)
+The following tutorial shows how to set up a large database for skani to search against (> 80,000 genomes).
 
 Requirements
 * skani is installed and in PATH (i.e. typing `skani -h` works). See skani's README for how to install skani. 
 * A decent internet connection; we'll be downloading a database of > 60 GB.
 * Around ~120 GB total disk space in total for the database and indexing.
+
+What we will do
+* set up the [GTDB](https://gtdb.ecogenomic.org/) representative database, a large database with > 85,000 genomes, from scratch
+* show how skani can classify genomes/MAGs against the gtdb database in seconds
+* show how skani can classify *contigs* from a metagenomic assembly against the gtdb database in minutes   
 
 We will work with the [GTDB](https://gtdb.ecogenomic.org/) representative database, a large database with > 85,000 genomes. 
 
@@ -89,23 +94,3 @@ Maximum resident set size (kbytes): 4694372
 ```
 
 and that's it!
-
-### File input output formats
-
-To redirect the outputs to a file, simply do 
-```
-skani search GCF_000005845.2_ASM584v2_genomic.fna.gz -d gtdb_skani_database_ani > results_file.tsv
-```
-
-instead. To query multiple genomes, do
-
-```
-skani search genome1.fa genome2.fa genome2.fa ... -d gtdb_skani_database_ani
-```
-
-or with a file where genomes are listed line-by-line in a file:
-```
-skani search --ql list_of_genomes.txt -d gtdb_skani_database_ani
-```
-
-
