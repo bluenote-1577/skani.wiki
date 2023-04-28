@@ -1,4 +1,4 @@
-**UPDATE, April 28 2023: the gtdb database has recently been updated to r214 -- it now has 85,205 genomes. **
+**UPDATE, April 28 2023: the gtdb database has recently been updated to r214 -- it now has 85,205 genomes.**
 
 The following tutorial shows how to set up a large database for skani to search against. 
 
