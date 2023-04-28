@@ -14,6 +14,8 @@ We already saw an example of this in [Tutorial: setting up the GTDB genome datab
 
 `skani search my_mag_folder/* -d gtdb_skani_database_ani -o results_file.txt -t 10`
 
+The `search` command can take multiple genomes at once, or even a list of genomes. See `skani search -h`.
+
 This will search each MAG in `my_mag_folder` against the GTDB database we've obtained (using 10 threads), with the same output format as previously discussed. Using standard guidelines, if the best match to your MAG has > 95% ANI, then your MAG can be assigned to this species. 
 
 This workflow is magnitudes faster than [GTDB-tk](https://github.com/Ecogenomics/GTDBTk), the official classification for GTDB. However, GTDB-tk is much more sensitive **if your assembled genome has no direct species representative in the database**. Furthermore, skani does not put the genome on a tree. 
