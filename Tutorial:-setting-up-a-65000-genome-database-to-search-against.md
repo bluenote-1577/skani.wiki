@@ -11,7 +11,7 @@ We will work with the [GTDB](https://gtdb.ecogenomic.org/) representative databa
 
 ### 1. Download the GTDB database and unzip it. 
 
-The database is ~60 GB compressed, so this may take a while to download and unzip.
+The database is > 60 GB compressed, so this may take a while to download and unzip.
 
 ```sh 
 #old version
