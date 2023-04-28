@@ -9,8 +9,7 @@ Requirements
 
 What we will do
 * set up the [GTDB](https://gtdb.ecogenomic.org/) representative database, a large database with > 85,000 genomes, from scratch
-* show how skani can classify genomes/MAGs against the gtdb database in seconds
-* show how skani can classify *contigs* from a metagenomic assembly against the gtdb database in minutes   
+* show how skani can search genomes/MAGs against the gtdb database in seconds
 
 We will work with the [GTDB](https://gtdb.ecogenomic.org/) representative database, a large database with > 85,000 genomes. 
 
