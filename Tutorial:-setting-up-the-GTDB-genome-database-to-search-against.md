@@ -4,8 +4,8 @@ The following tutorial shows how to set up a large database for skani to search 
 
 Requirements
 * skani is installed and in PATH (i.e. typing `skani -h` works). See skani's README for how to install skani. 
-* A decent internet connection; we'll be downloading a database of ~60 GB.
-* Around ~120 GB total disk space for constructing a nucleotide database.
+* A decent internet connection; we'll be downloading a database of > 60 GB.
+* Around ~120 GB total disk space in total for the database and indexing.
 
 We will work with the [GTDB](https://gtdb.ecogenomic.org/) representative database, a large database with > 65,000 genomes. 
 
