@@ -28,7 +28,7 @@ If you have a metagenomic assembly that is unbinned, you can still classify the 
 
 "Long enough" depends on the exact parameters specified by skani, see [the advanced guide](https://github.com/bluenote-1577/skani/wiki/skani-advanced-usage-guide#ani-calculations-for-small-genomesreads) for how to choose parameters. By default, > 10kb seems okay for species level (> 95% ANI) classification. 
 
-### Classifying contigs 
+### Comparing contigs against a large database
 
 As an example, I ran metaFlye on a public human gut nanopore sample (accession ERR7625404). The assembly is [available here](https://www.dropbox.com/s/ci70b8xdni942x9/ERR7625404_assembly.fasta?dl=0). 
 
