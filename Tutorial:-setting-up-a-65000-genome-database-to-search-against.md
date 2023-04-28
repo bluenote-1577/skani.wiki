@@ -1,3 +1,5 @@
+**UPDATE, April 28 2023: the gtdb database has recently been updated to r214 -- it now has 85,205 genomes. **
+
 The following tutorial shows how to set up a large database for skani to search against. 
 
 Requirements
@@ -11,9 +13,14 @@ We will work with the [GTDB](https://gtdb.ecogenomic.org/) representative databa
 
 The database is ~60 GB compressed, so this may take a while to download and unzip.
 
-```
-wget https://data.gtdb.ecogenomic.org/releases/release207/207.0/genomic_files_reps/gtdb_genomes_reps_r207.tar.gz
-tar -xf gtdb_genomes_reps_r207.tar.gz
+```sh 
+#old version
+#wget https://data.gtdb.ecogenomic.org/releases/release207/207.0/genomic_files_reps/gtdb_genomes_reps_r207.tar.gz
+#tar -xf gtdb_genomes_reps_r207.tar.gz
+
+#new version
+wget https://data.gtdb.ecogenomic.org/releases/release214/214.0/genomic_files_reps/gtdb_genomes_reps_r214.tar.gz
+tar -xf gtdb_genomes_reps_r214.tar.gz
 ```
 
 ### 2. Preprocess the files so skani can index the database. 
@@ -22,7 +29,7 @@ The gtdb database is formatted in a special way. In order to process the referen
 to do a bit of work. We can run the following to collect all genomes locations into a file called `gtdb_file_names.txt`.
 
 ``` 
-find gtdb_genomes_reps_r207/ | grep .fna > gtdb_file_names.txt
+find gtdb_genomes_reps_r214/ | grep .fna > gtdb_file_names.txt
 ```
 
 The above command puts all reference genomes into a file, with each line containing one reference genome file. 
@@ -52,7 +59,7 @@ Now we can simply search against the database using
 skani search GCF_000005845.2_ASM584v2_genomic.fna.gz -d gtdb_skani_database_ani
 ```
 
-and you should see the following output (numbers differ slightly depending on the version of skani used)
+and you should see the following output (numbers differ slightly depending on the version of skani used or version of gtdb)
 
 ```
 Ref_file	Query_file	ANI	Align_fraction_query	Align_fraction_reference	Ref_name	Query_name
