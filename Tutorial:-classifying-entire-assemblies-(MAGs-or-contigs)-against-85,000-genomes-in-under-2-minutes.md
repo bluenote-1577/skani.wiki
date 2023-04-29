@@ -32,7 +32,13 @@ By default, > 10kb seems fine for species level (> 95% ANI) classification, but 
 
 ### Comparing contigs against a large database
 
-As an example, I ran metaFlye on a public human gut nanopore sample (accession ERR7625404). The assembly is [available here](https://www.dropbox.com/s/ci70b8xdni942x9/ERR7625404_assembly.fasta?dl=0). 
+As an example, I ran metaFlye on a public human gut nanopore sample (accession ERR7625404). The assembly is [available here](https://www.dropbox.com/s/j95a220kbqqctci/ERR7625404_assembly.fasta.gz?dl=0). The following download command worked for me:
+
+```sh
+wget https://www.dropbox.com/s/j95a220kbqqctci/ERR7625404_assembly.fasta.gz?dl=0
+mv 'ERR7625404_assembly.fasta.gz?dl=0' ERR7625404_assembly.fasta.gz
+gzip -d ERR7625404_assembly.fasta.gz
+```
 
 To classify your contigs, run
 
