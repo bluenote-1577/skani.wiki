@@ -6,7 +6,7 @@ Requirements
 
 What we will do
 * see how skani can search **contigs** and MAGs against the GTDB database in minutes using the `search` command with ANI and AF information
-* discuss how skani's AF information can give biology beyond just classification, unveiling a mobile/conserved 20kb element
+* discuss how skani's AF information can give biology beyond just classification, unveiling a conserved 20kb element in an assembly
 
 ## Use case 1: MAG classification 
 
@@ -74,11 +74,37 @@ Notice the contig_1002 in the above list (last 3 entries). It has
 
 I think most people would believe 2. is the correct classification, even though it has lower ANI than 1. This means that **you have to use both AF and ANI for contig classification**. 
 
-**Key takeaway:** I would recommend the ranking the classifications by a combination of AF and ANI, such as score = AF * ANI, and taking ANI > 95% for species level classification. 
- 
-### Aside: Conserved region given by aligned fraction information for contig_1002
+### Summary
 
-Why did the previous contig_1002 map to at least 4 genomes quite well? This contig is ~ 120kb long, so this is a non-trivial amount of mapping to all 3 genomes. We can make a guess as to what's going on here:
+I would recommend the ranking the classifications by a combination of AF and ANI, and taking ANI > 95% for species level classification. You should also take the contig length into account, since a contig of 20kb could map to 10 species with > 95% ANI and 100% AF if it is a mobile element. 
+
+### Runtime 
+
+Here is the full command:
+
+```
+Command being timed: "skani search ERR7625404_assembly.fasta --qi -t 10 -d gtdb_skani_database_ani -o test"
+	User time (seconds): 404.22
+	System time (seconds): 15.78
+	Percent of CPU this job got: 439%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:35.48
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 23910440
+
+```
+
+This took around about 1 minute and 30 seconds and 24 GB of RAM (searching contigs takes slightly more RAM because of differences how skani does indexing) to search **3700 contigs**. Pretty fast! But beware that the classification is limited by contig length and genomic distance, so searching small contigs below the species level is not possible. 
+
+In this example, of the ~3700 contigs, 3133 of them had a hit against the GTDB-database (version 214). This will be worse for short-read assemblies and for samples that are not as well characterized (this assembly was human gut, which is very well characterized). 
+
+**Tip for low-memory usage:** in skani v0.1.2, you can use the `--no-marker-index` option to reduce memory to about ~6 GB at the cost of making the search much slower. You can also make the `-m` parameter larger, but this will make classification worse for smaller contigs. 
+
+## Aside: Conserved region given by aligned fraction information for contig_1002
+
+Why did the previous contig_1002 map to at least 3 genomes quite well? This contig is ~ 120kb long, so this is a non-trivial amount of mapping to all 3 genomes. We can make a guess as to what's going on here:
 
 1. Some sort of recombination between two Bacteroides organisms possibly in the sample
 2. A long shared conserved element (mobile? contamination?)
@@ -105,32 +131,21 @@ Notice the 69kb - 90ish kb mappings in the 7th and 8th column for both mappings.
 
 As expected, bases **69kb - 90ish kb** on the contig mapped to both genomes very well, but had little sequence homology outsides these two bases. It appears that bases 69kb - 89kb on the contig is some sort of conserved element. 
 
-This example **shows how skani's aligned fraction output can be useful**; if you used an only k-mer method (kraken, sourmash, etc) you wouldn't have picked this out. It also shows the importance of thresholding aligned fraction if you care about classification. 
+**Key takeaway**: This example shows how skani's aligned fraction output can be useful. It also shows the importance of thresholding aligned fraction if you care about classification. 
 
-### Runtime 
-
-Here is the full command:
-
+You can try looking at the results file from this assembly; it is **littered** with examples of contigs mapping to multiple different genera with > 95% ANI:
 ```
-Command being timed: "skani search ERR7625404_assembly.fasta --qi -t 10 -d gtdb_skani_database_ani -o test"
-	User time (seconds): 404.22
-	System time (seconds): 15.78
-	Percent of CPU this job got: 439%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:35.48
-	Average shared text size (kbytes): 0
-	Average unshared data size (kbytes): 0
-	Average stack size (kbytes): 0
-	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 23910440
-
+gtdb_genomes_reps_r214/database/GCA/900/760/455/GCA_900760455.1_genomic.fna.gz	assembly.fasta	99.72	0.38	23.12	CAAEZC010000001.1 TPA_asm: uncultured Paraprevotella sp., isolate HGM04805, WGS project CAAEZC010000000 data, contig: SRS016095_8_k99_143, whole genome shotgun sequencecontig_103
+gtdb_genomes_reps_r214/database/GCA/025/147/325/GCA_025147325.1_genomic.fna.gz	assembly.fasta	99.72	0.29	17.43	CP102262.1 Bacteroides stercoris ATCC 43183 chromosome, complete genome	contig_103
+gtdb_genomes_reps_r214/database/GCA/025/151/215/GCA_025151215.1_genomic.fna.gz	assembly.fasta	99.28	0.36	24.07	CP102286.1 Parabacteroides merdae ATCC 43184 chromosome, complete genome	contig_103
+gtdb_genomes_reps_r214/database/GCA/025/147/485/GCA_025147485.1_genomic.fna.gz	assembly.fasta	99.15	0.28	19.27	CP102263.1 Bacteroides uniformis strain ATCC 8492 chromosome, complete genome	contig_103
+gtdb_genomes_reps_r214/database/GCF/000/382/445/GCF_000382445.1_genomic.fna.gz	assembly.fasta	98.75	0.25	17.60	NZ_KB905472.1 Phocaeicola massiliensis B84634 = Timone 84634 = DSM 17679 = JCM 13223 strain DSM 17679 aczJl-supercont1.1, whole genome shotgun sequence	contig_103
+gtdb_genomes_reps_r214/database/GCF/000/012/845/GCF_000012845.1_genomic.fna.gz	assembly.fasta	97.40	0.27	19.26	NC_009615.1 Parabacteroides distasonis ATCC 8503, complete sequence	contig_103
+gtdb_genomes_reps_r214/database/GCF/900/142/015/GCF_900142015.1_genomic.fna.gz	assembly.fasta	97.08	0.18	16.68	NZ_FQZN01000089.1 Bacteroides stercorirosoris strain DSM 26884, whole genome shotgun sequence	contig_103
+gtdb_genomes_reps_r214/database/GCF/000/614/125/GCF_000614125.1_genomic.fna.gz	assembly.fasta	97.08	0.23	16.68	NZ_BAKJ01000148.1 Bacteroides rodentium JCM 16496, whole genome shotgun sequence	contig_103
+gtdb_genomes_reps_r214/database/GCF/000/513/195/GCF_000513195.1_genomic.fna.gz	assembly.fasta	95.70	0.18	18.93	NZ_CBVI010000001.1 Bacteroides timonensis isolate AP1, whole genome shotgun sequence	contig_103
+gtdb_genomes_reps_r214/database/GCF/000/614/185/GCF_000614185.1_genomic.fna.gz	assembly.fasta	89.42	0.20	15.84	NZ_BAKM01000160.1 Phocaeicola sartorii JCM 17136 = DSM 21941 strain JCM 17136, whole genome shotgun sequence	contig_103
+gtdb_genomes_reps_r214/database/GCF/000/012/825/GCF_000012825.1_genomic.fna.gz	assembly.fasta	89.18	0.43	33.54	NC_009614.1 Phocaeicola vulgatus ATCC 8482, complete sequence	contig_103
 ```
 
-This took around about 1 minute and 30 seconds and 24 GB of RAM (searching contigs takes slightly more RAM because of differences how skani does indexing) to search **3700 contigs**. Pretty fast! But beware that the classification is limited by contig length and genomic distance, so searching small contigs below the species level is not possible. 
-
-In this example, of the ~3700 contigs, 3133 of them had a hit against the GTDB-database (version 214). This will be worse for short-read assemblies and for samples that are not as well characterized (this assembly was human gut, which is very well characterized). 
-
-**Tip for low-memory usage:** in skani v0.1.2, you can use the `--no-marker-index` option to reduce memory to about ~6 GB at the cost of making the search much slower. You can also make the `-m` parameter larger, but this will make classification worse for smaller contigs. 
-
-### Summary
-1. skani is able to compare all contigs from a nanopore metagenomic assembly against against > 85,000 genomes at the species level in under 2 minutes for 10 threads and < 25 GB of RAM. Genus level classification may be possible for longer contigs. 
-2. Make sure to use aligned fraction information, otherwise you may falsely classify to highly conserved regions between genomes. 
+All of the above results are for one contig: contig_103. skani thus also has an interesting ability to find highly conserved elements very efficiently.
