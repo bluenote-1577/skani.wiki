@@ -80,7 +80,7 @@ ANI	Align_fraction_query	Align_fraction_reference
 
 tell us that the ANI between these two genomes are 97.05%, the query E. coli had 90.56% of its genome covered by alignments, the reference genome had 83.49% of its genome covered by alignments. The exact numbers may differ depending on which version of skani is used.
 
-This only took ~6 seconds for my system and 4.7 GB of memory:
+This only took ~6 seconds for my system and < 6 GB of memory:
 
 ```
 Command being timed: "skani search GCF_000005845.2_ASM584v2_genomic.fna.gz -d gtdb_skani_database_ani"
