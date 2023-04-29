@@ -67,7 +67,7 @@ and you should see the following output (numbers differ slightly depending on th
 
 ```
 Ref_file	Query_file	ANI	Align_fraction_query	Align_fraction_reference	Ref_name	Query_name
-gtdb_genomes_reps_r207/GCF/003/697/165/GCF_003697165.2_genomic.fna.gz	GCF_000005845.2_ASM584v2_genomic.fna.gz	97.05	90.56	83.49	NZ_CP033092.2 Escherichia coli DSM 30083 = JCM 1649 = ATCC 11775 chromosome, complete genome	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome
+gtdb_genomes_reps_r214/database/GCF/003/697/165/GCF_003697165.2_genomic.fna.gz	GCF_000005845.2_ASM584v2_genomic.fna.gz	96.92	77.63	84.20	NZ_CP033092.2 Escherichia coli DSM 30083 = JCM 1649 = ATCC 11775 chromosome, complete genome	NC_000913.3 Escherichia coli str. K-12 substr. MG1655, complete genome
 ...
 ```
 
@@ -75,10 +75,10 @@ The output is sorted by the closest ANI reference to the query, so the closest E
 
 ```
 ANI	Align_fraction_query	Align_fraction_reference
-97.05	90.56	83.49
+96.92	77.63	84.20
 ```
 
-tell us that the ANI between these two genomes are 97.05%, the query E. coli had 90.56% of its genome covered by alignments, the reference genome had 83.49% of its genome covered by alignments. The exact numbers may differ depending on which version of skani is used.
+tell us that the ANI between these two genomes are 96.92%, the query E. coli had 77.63% of its genome covered by alignments, the reference genome had 84.20% of its genome covered by alignments. The exact numbers may differ depending on which version of skani is used.
 
 This only took ~6 seconds for my system and < 6 GB of memory:
 
