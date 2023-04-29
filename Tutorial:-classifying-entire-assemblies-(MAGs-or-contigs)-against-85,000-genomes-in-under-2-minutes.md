@@ -67,13 +67,13 @@ I think most people would believe 2. is the correct classification, even though 
 
 **Key takeaway:** I would recommend the ranking the classifications by the score AF * ANI, and taking ANI > 95% for species level classification. 
  
-### Aside: Interesting (mobile/conserved) region given by aligned fraction information for contig_1002
+### Aside: Conserved region given by aligned fraction information for contig_1002
 
 Why did the previous contig_1002 map to at least 4 genomes quite well? This contig is ~ 120kb long, so this is a non-trivial amount of mapping to all 3 genomes. We can make a guess as to what's going on here:
 
-1. Some sort of recombination between the two Bacteroides organisms in the sample
-2. A long mobile element 
-3. A misassembly by metaFlye caused a chimeric contig 
+1. Some sort of recombination between two Bacteroides organisms possibly in the sample
+2. A long shared conserved element (mobile? contamination?)
+3. A misassembly by metaFlye caused a chimeric contig for two Bacteroides organisms
 
 All three of these Bacteroides genomes have < 75% ANI with respect to each other (as given by BLAST-based ANI). Without further investigation, 2. seems likely as 17.24% and 15.85% are suspiciously similar -- perhaps the same region is being aligned to both genomes?
 
@@ -94,7 +94,7 @@ USLU01000175.1	3861	10	3726	-	contig_1002	116935	68978	72693	3160	3720	60	tp:A:P
 
 Notice the 69kb - 90ish kb mappings in the 7th and 8th column for both mappings. The cm:i flag gives a indication of alignment goodness (i.e. how many minimizer k-mers are on minimap2's chain). 
 
-As expected, bases **69kb - 90ish kb** on the contig mapped to both genomes very well, but had little sequence homology outsides these two bases. Thus is appears that bases 69kb - 89kb on the contig is some sort of mobile element. 
+As expected, bases **69kb - 90ish kb** on the contig mapped to both genomes very well, but had little sequence homology outsides these two bases. It appears that bases 69kb - 89kb on the contig is some sort of conserved element. 
 
 This example **shows how skani's aligned fraction output can be useful**; if you used an only k-mer method (kraken, sourmash, etc) you wouldn't have picked this out. It also shows the importance of thresholding aligned fraction if you care about classification. 
 
@@ -103,7 +103,7 @@ This example **shows how skani's aligned fraction output can be useful**; if you
 Here is the full command:
 
 ```
-Command being timed: "skani search /home/jshaw/scratch/2021_polyploid_strains/assemblies/ERR7625404_spmp_gounot/assembly.fasta --qi -t 10 -d gtdb_skani_database_ani -o test"
+Command being timed: "skani search ERR7625404_assembly.fasta --qi -t 10 -d gtdb_skani_database_ani -o test"
 	User time (seconds): 404.22
 	System time (seconds): 15.78
 	Percent of CPU this job got: 439%
@@ -116,12 +116,12 @@ Command being timed: "skani search /home/jshaw/scratch/2021_polyploid_strains/as
 
 ```
 
-This took around about 1 minute and 30 seconds and 24 GB of ram (searching contigs takes slightly more RAM because of differences how skani does indexing) to classify **3700 contigs**. Pretty fast! But beware the classification is limited by contig length and genomic distance, so classifying very small contigs below the species level is not possible. 
+This took around about 1 minute and 30 seconds and 24 GB of RAM (searching contigs takes slightly more RAM because of differences how skani does indexing) to classify **3700 contigs**. Pretty fast! But beware the classification is limited by contig length and genomic distance, so classifying very small contigs below the species level is not possible. 
 
-In this example, of the ~3700 contigs, 3133 of them had a classification against the GTDB-database (version 214). This will be worse for short-read assemblies and for samples that are not as well characterized (this assembly was human gut; very well characterized). 
+In this example, of the ~3700 contigs, 3133 of them had a classification against the GTDB-database (version 214). This will be worse for short-read assemblies and for samples that are not as well characterized (this assembly was human gut, which is very well characterized). 
 
 **Tip for low-memory usage:** in skani v0.1.2, you can use the `--no-marker-index` option to reduce memory to about ~6 GB at the cost of making the search much slower. You can also make the `-m` parameter larger, but this will make classification worse for smaller contigs. 
 
 ### Summary
 1. skani is able to compare contigs against against > 85,000 genomes at the species level in under 2 minutes. Genus level classification may be possible for longer contigs. 
-2. Make sure to use aligned fraction information, otherwise you may falsely classify to mobile elements. 
+2. Make sure to use aligned fraction information, otherwise you may falsely classify to highly conserved regions between genomes. 
