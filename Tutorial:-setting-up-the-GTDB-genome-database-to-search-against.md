@@ -96,4 +96,4 @@ Command being timed: "skani search GCF_000005845.2_ASM584v2_genomic.fna.gz -d gt
 
 ```
 
-and that's it!
+and that's it! See [Tutorial: classifying entire assemblies (MAGs or contigs) against 85,000 genomes in under 2 minutes](https://github.com/bluenote-1577/skani/wiki/Tutorial:-classifying-entire-assemblies-(MAGs-or-contigs)-against-85,000-genomes-in-under-2-minutes) for a second tutorial on how to use skani for classifying MAGs and contigs from assemblies. 
