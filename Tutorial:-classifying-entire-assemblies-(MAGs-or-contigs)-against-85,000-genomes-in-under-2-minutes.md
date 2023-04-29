@@ -5,14 +5,16 @@ Requirements
 * [Tutorial: setting up the GTDB genome database to search against](https://github.com/bluenote-1577/skani/wiki/Tutorial:-setting-up-the-GTDB-genome-database-to-search-against) is completed. That is, the GTDB database is indexed and ready to be searched.
 
 What we will do
-* see how skani can classify **contigs** and MAGs against the GTDB database in minutes using the `search` command, 
+* see how skani can search **contigs** and MAGs against the GTDB database in minutes using the `search` command with ANI and AF information
 * discuss how skani's AF information can give biology beyond just classification, unveiling a mobile/conserved 20kb element
 
 ## Use case 1: MAG classification 
 
 We already saw an example of this in [Tutorial: setting up the GTDB genome database to search against](https://github.com/bluenote-1577/skani/wiki/Tutorial:-setting-up-the-GTDB-genome-database-to-search-against). This time, if you want to classify multiple MAGs from a metagenomic assembly pipeline, simply run
 
-`skani search my_mag_folder/* -d gtdb_skani_database_ani -o results_file.txt -t 10`
+```sh
+skani search my_mag_folder/* -d gtdb_skani_database_ani -o results_file.txt -t 10
+```
 
 The `search` command can take multiple genomes at once, or even a list of genomes. See `skani search -h`.
 
@@ -26,9 +28,9 @@ skani works great if you want to classify MAGs that are well-characterized quick
 
 ## Use case 2: metagenomic assembly contig classification
 
-If you have a metagenomic assembly that is unbinned, you can still classify the **contigs** in the assembly *as long as the contigs are long enough*. 
+If you have a metagenomic assembly that is unbinned, you can still search the **contigs** in the assembly *as long as the contigs are long enough*. 
 
-By default, > 10kb seems fine for species level (> 95% ANI) classification, but "long enough" depends on the exact parameters specified by skani. If you want to classify shorter contigs, see [the advanced guide](https://github.com/bluenote-1577/skani/wiki/skani-advanced-usage-guide#ani-calculations-for-small-genomesreads) for how to choose parameters. 
+By default, > 10kb seems quite well for species level (> 95% ANI) searching, but "long enough" depends on the exact parameters specified by skani. If you want to classify shorter contigs, see [the advanced guide](https://github.com/bluenote-1577/skani/wiki/skani-advanced-usage-guide#ani-calculations-for-small-genomesreads) for how to choose parameters. 
 
 ### Comparing contigs against a large database
 
@@ -40,9 +42,11 @@ mv 'ERR7625404_assembly.fasta.gz?dl=0' ERR7625404_assembly.fasta.gz
 gzip -d ERR7625404_assembly.fasta.gz
 ```
 
-To classify your contigs, run
+To search your contigs, run
 
-`skani search --qi ERR7625404_assembly.fasta -d gtdb_skani_database_ani -o results_file.txt -t 10`
+```sh
+skani search --qi ERR7625404_assembly.fasta -d gtdb_skani_database_ani -o results_file.txt -t 10
+```
 
 making sure to use the `--qi` option, which searches individual contigs. The output looks like the following:
 
@@ -70,7 +74,7 @@ Notice the contig_1002 in the above list (last 3 entries). It has
 
 I think most people would believe 2. is the correct classification, even though it has lower ANI than 1. This means that **you have to use both AF and ANI for contig classification**. 
 
-**Key takeaway:** I would recommend the ranking the classifications by the score AF * ANI, and taking ANI > 95% for species level classification. 
+**Key takeaway:** I would recommend the ranking the classifications by a combination of AF and ANI, such as score = AF * ANI, and taking ANI > 95% for species level classification. 
  
 ### Aside: Conserved region given by aligned fraction information for contig_1002
 
@@ -121,9 +125,9 @@ Command being timed: "skani search ERR7625404_assembly.fasta --qi -t 10 -d gtdb_
 
 ```
 
-This took around about 1 minute and 30 seconds and 24 GB of RAM (searching contigs takes slightly more RAM because of differences how skani does indexing) to classify **3700 contigs**. Pretty fast! But beware the classification is limited by contig length and genomic distance, so classifying very small contigs below the species level is not possible. 
+This took around about 1 minute and 30 seconds and 24 GB of RAM (searching contigs takes slightly more RAM because of differences how skani does indexing) to search **3700 contigs**. Pretty fast! But beware that the classification is limited by contig length and genomic distance, so searching small contigs below the species level is not possible. 
 
-In this example, of the ~3700 contigs, 3133 of them had a classification against the GTDB-database (version 214). This will be worse for short-read assemblies and for samples that are not as well characterized (this assembly was human gut, which is very well characterized). 
+In this example, of the ~3700 contigs, 3133 of them had a hit against the GTDB-database (version 214). This will be worse for short-read assemblies and for samples that are not as well characterized (this assembly was human gut, which is very well characterized). 
 
 **Tip for low-memory usage:** in skani v0.1.2, you can use the `--no-marker-index` option to reduce memory to about ~6 GB at the cost of making the search much slower. You can also make the `-m` parameter larger, but this will make classification worse for smaller contigs. 
 
