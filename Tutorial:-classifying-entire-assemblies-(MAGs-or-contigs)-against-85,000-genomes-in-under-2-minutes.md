@@ -113,10 +113,12 @@ Command being timed: "skani search --qi ERR7625404_assembly.fasta -d gtdb_skani_
 	Maximum resident set size (kbytes): 13660184
 ```
 
-This took around about 1 minute and 30 seconds and 14 GB of ram (searching contigs takes slightly more RAM because of differences how skani does indexing) to classify **3700 contigs**. Pretty fast! But beware the classification is limited by contig length and genomic distance, so classifying very small contigs below the species level is not possible. 
+This took around about 1 minute and 30 seconds and 22 GB of ram (searching contigs takes slightly more RAM because of differences how skani does indexing) to classify **3700 contigs**. Pretty fast! But beware the classification is limited by contig length and genomic distance, so classifying very small contigs below the species level is not possible. 
 
 In this example, of the ~3700 contigs, 3088 of them had a classification against the GTDB-database (version 207). This will be worse for short-read assemblies and for samples that are not as well characterized (this assembly was human gut; very well characterized). 
 
+**Tip for low-memory usage:** in skani v0.1.2, you can use the `--no-marker-index` option to reduce memory to about ~6 GB at the cost of making the search much slower. You can also make the `-m` parameter larger, but this will make classification worse for smaller contigs. 
+
 ### Summary
-1. skani is able to compare contigs against against > 65,000 genomes at the species level in under 2 minutes. Genus level classification may be possible for longer contigs. 
+1. skani is able to compare contigs against against > 85,000 genomes at the species level in under 2 minutes. Genus level classification may be possible for longer contigs. 
 2. Make sure to use aligned fraction information, otherwise you may falsely classify to mobile elements. 
