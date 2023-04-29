@@ -61,7 +61,7 @@ gtdb_genomes_reps_r214/database/GCA/900/555/635/GCA_900555635.1_genomic.fna.gz  
 
 ```
 
-The `query_file` column is always the same this time, because we only have one input file. The contig being compared is shown in the last column under `Query_name`. 
+The `query_file` column is always the same this time, because we only have one input file. The contig being compared is shown in the last column under `Query_name` (you have to scroll all the way to the right in the box above). 
 
 Notice the contig_1002 in the above list (last 3 entries). It has 
 
@@ -98,7 +98,7 @@ USLU01000175.1	3861	10	3726	-	contig_1002	116935	68978	72693	3160	3720	60	tp:A:P
 
 ```
 
-Notice the 69kb - 90ish kb mappings in the 7th and 8th column for both mappings. The cm:i flag gives a indication of alignment goodness (i.e. how many minimizer k-mers are on minimap2's chain). 
+Notice the 69kb - 90ish kb mappings in the 7th and 8th column for both mappings. The cm:i flag gives a indication of alignment length and goodness (i.e. how many minimizer k-mers are on minimap2's chain; don't worry about this if you're unfamiliar with minimap2). 
 
 As expected, bases **69kb - 90ish kb** on the contig mapped to both genomes very well, but had little sequence homology outsides these two bases. It appears that bases 69kb - 89kb on the contig is some sort of conserved element. 
 
