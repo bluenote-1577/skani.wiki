@@ -116,7 +116,7 @@ Command being timed: "skani search /home/jshaw/scratch/2021_polyploid_strains/as
 
 ```
 
-This took around about 1 minute and 30 seconds and 22 GB of ram (searching contigs takes slightly more RAM because of differences how skani does indexing) to classify **3700 contigs**. Pretty fast! But beware the classification is limited by contig length and genomic distance, so classifying very small contigs below the species level is not possible. 
+This took around about 1 minute and 30 seconds and 24 GB of ram (searching contigs takes slightly more RAM because of differences how skani does indexing) to classify **3700 contigs**. Pretty fast! But beware the classification is limited by contig length and genomic distance, so classifying very small contigs below the species level is not possible. 
 
 In this example, of the ~3700 contigs, 3133 of them had a classification against the GTDB-database (version 214). This will be worse for short-read assemblies and for samples that are not as well characterized (this assembly was human gut; very well characterized). 
 
