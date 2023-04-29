@@ -4,7 +4,7 @@ The following tutorial shows how to set up a large database for skani to search 
 
 Requirements
 * skani is installed and in PATH (i.e. typing `skani -h` works). See skani's README for how to install skani. 
-* A decent internet connection; we'll be downloading a database of > 60 GB.
+* A decent internet connection; we'll be downloading a database of > 70 GB.
 * Around ~120 GB total disk space in total for the database and indexing.
 
 What we will do
@@ -83,13 +83,17 @@ tell us that the ANI between these two genomes are 97.05%, the query E. coli had
 This only took ~6 seconds for my system and 4.7 GB of memory:
 
 ```
-Command being timed: "skani search GCF_000005845.2_ASM584v2_genomic.fna.gz -d gtdb_skani_database_ani -t 1"
-User time (seconds): 4.84
-System time (seconds): 1.26
-Percent of CPU this job got: 99%
-Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.11
-...
-Maximum resident set size (kbytes): 4694372
+Command being timed: "skani search GCF_000005845.2_ASM584v2_genomic.fna.gz -d gtdb_skani_database_ani"
+	User time (seconds): 6.98
+	System time (seconds): 1.70
+	Percent of CPU this job got: 136%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:06.33
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 5894392
+
 ```
 
 and that's it!
