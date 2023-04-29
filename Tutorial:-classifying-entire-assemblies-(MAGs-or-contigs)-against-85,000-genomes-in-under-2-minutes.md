@@ -132,5 +132,5 @@ In this example, of the ~3700 contigs, 3133 of them had a hit against the GTDB-d
 **Tip for low-memory usage:** in skani v0.1.2, you can use the `--no-marker-index` option to reduce memory to about ~6 GB at the cost of making the search much slower. You can also make the `-m` parameter larger, but this will make classification worse for smaller contigs. 
 
 ### Summary
-1. skani is able to compare contigs against against > 85,000 genomes at the species level in under 2 minutes. Genus level classification may be possible for longer contigs. 
+1. skani is able to compare all contigs from a nanopore metagenomic assembly against against > 85,000 genomes at the species level in under 2 minutes for 10 threads and < 25 GB of RAM. Genus level classification may be possible for longer contigs. 
 2. Make sure to use aligned fraction information, otherwise you may falsely classify to highly conserved regions between genomes. 
