@@ -26,7 +26,7 @@ This workflow is magnitudes faster than [GTDB-tk](https://github.com/Ecogenomics
 
 skani works great if you want to classify MAGs that are well-characterized quickly, but does not work as well for novel genomes (< 80% ANI). Try [GTDB-tk](https://github.com/Ecogenomics/GTDBTk) instead for novel genomes and tree placement.
 
-## Use case 2: metagenomic assembly contig classification
+## Use case 2: metagenomic contig searching
 
 If you have a metagenomic assembly that is unbinned, you can still search the **contigs** in the assembly *as long as the contigs are long enough*. 
 
