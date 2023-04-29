@@ -18,7 +18,7 @@ The `search` command can take multiple genomes at once, or even a list of genome
 
 This will search each MAG in `my_mag_folder` against the GTDB database we've obtained (using 10 threads), with the same output format as previously discussed. Using standard guidelines, if the best match to your MAG has > 95% ANI and > 50% aligned fraction, then your MAG can quite confidently be assigned to this species. 
 
-This workflow is magnitudes faster than [GTDB-tk](https://github.com/Ecogenomics/GTDBTk), the official classification for GTDB. However, GTDB-tk is much more sensitive **if your assembled genome has no direct species representative in the database**. Furthermore, skani does not put the genome on a tree. 
+This workflow is magnitudes faster than [GTDB-tk](https://github.com/Ecogenomics/GTDBTk), a classification tool associated to the GTDB. However, GTDB-tk is much more sensitive **if your assembled genome has no direct species representative in the database**. Furthermore, skani does not put the genome on a tree. 
 
 ### Summary 
 
