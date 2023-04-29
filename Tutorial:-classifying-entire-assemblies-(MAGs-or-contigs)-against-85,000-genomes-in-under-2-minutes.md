@@ -47,16 +47,15 @@ To classify your contigs, run
 making sure to use the `--qi` option, which searches individual contigs. The output looks like the following:
 
 ```sh
-Ref_file        Query_file      ANI     Align_fraction_ref      Align_fraction_query    Ref_name        Query_name
-...
-gtdb_genomes_reps_r214/database/GCF/000/172/175/GCF_000172175.1_genomic.fna.gz  /home/jshaw/scratch/2021_polyploid_strains/assemblies/ERR7625404_spmp_gounot/assembly.fasta     98.20   0.04    94.54   NZ_ABJL02000008.1 Bacteroides intestinalis DSM 17393 B_intestinalis-2.0.1_Cont607, whole genome shotgun sequence        contig_10
-gtdb_genomes_reps_r214/database/GCF/000/382/445/GCF_000382445.1_genomic.fna.gz  /home/jshaw/scratch/2021_polyploid_strains/assemblies/ERR7625404_spmp_gounot/assembly.fasta     97.48   1.68    68.69   NZ_KB905472.1 Phocaeicola massiliensis B84634 = Timone 84634 = DSM 17679 = JCM 13223 strain DSM 17679 aczJl-supercont1.1, whole genome shotgun sequence contig_100
-gtdb_genomes_reps_r214/database/GCF/013/618/865/GCF_013618865.1_genomic.fna.gz  /home/jshaw/scratch/2021_polyploid_strains/assemblies/ERR7625404_spmp_gounot/assembly.fasta     93.40   0.77    31.03   NZ_JABSOE010000001.1 Phocaeicola faecicola strain AGMB03916 AGMB03916-1, whole genome shotgun sequence  contig_100
-gtdb_genomes_reps_r214/database/GCF/021/730/445/GCF_021730445.1_genomic.fna.gz  /home/jshaw/scratch/2021_polyploid_strains/assemblies/ERR7625404_spmp_gounot/assembly.fasta     92.37   1.52    57.72   NZ_JADNRM010000001.1 Phocaeicola faecalis strain FXJYN30E22 Scaffold1, whole genome shotgun sequence    contig_100
-gtdb_genomes_reps_r214/database/GCA/902/363/135/GCA_902363135.1_genomic.fna.gz  /home/jshaw/scratch/2021_polyploid_strains/assemblies/ERR7625404_spmp_gounot/assembly.fasta     95.79   2.12    89.79   CABIZF010000001.1 Lachnospiraceae bacterium isolate MGYG-HGUT-00092 genome assembly, contig: .20287_6_63.1, whole genome shotgun sequence       contig_1001
-gtdb_genomes_reps_r214/database/GCA/009/929/715/GCA_009929715.1_genomic.fna.gz  /home/jshaw/scratch/2021_polyploid_strains/assemblies/ERR7625404_spmp_gounot/assembly.fasta     99.11   0.59    17.24   RZZX01000132.1 MAG: Bacteroidia bacterium isolate INTA.CYC.015 contig-100_10062, whole genome shotgun sequence  contig_1002
-gtdb_genomes_reps_r214/database/GCF/001/314/995/GCF_001314995.1_genomic.fna.gz  /home/jshaw/scratch/2021_polyploid_strains/assemblies/ERR7625404_spmp_gounot/assembly.fasta     98.43   1.47    81.59   NZ_CP012938.1 Bacteroides ovatus strain ATCC 8483 chromosome, complete genome   contig_1002
-gtdb_genomes_reps_r214/database/GCA/900/555/635/GCA_900555635.1_genomic.fna.gz  /home/jshaw/scratch/2021_polyploid_strains/assemblies/ERR7625404_spmp_gounot/assembly.fasta     98.10   0.36    18.28   USLU01000001.1 uncultured Bacteroides sp. isolate UMGS1845 genome assembly, contig: NODE_7_length_223807_cov_5.96235, whole genome shotgun sequence     contig_1002
+Ref_file       Query_file      ANI     Align_fraction_ref      Align_fraction_query    Ref_name        Query_name
+gtdb_genomes_reps_r214/database/GCF/000/172/175/GCF_000172175.1_genomic.fna.gz  assembly.fasta     98.20   0.04    94.54   NZ_ABJL02000008.1 Bacteroides intestinalis DSM 17393 B_intestinalis-2.0.1_Cont607, whole genome shotgun sequence        contig_10
+gtdb_genomes_reps_r214/database/GCF/000/382/445/GCF_000382445.1_genomic.fna.gz  assembly.fasta     97.48   1.68    68.69   NZ_KB905472.1 Phocaeicola massiliensis B84634 = Timone 84634 = DSM 17679 = JCM 13223 strain DSM 17679 aczJl-supercont1.1, whole genome shotgun sequence contig_100
+gtdb_genomes_reps_r214/database/GCF/013/618/865/GCF_013618865.1_genomic.fna.gz  assembly.fasta     93.40   0.77    31.03   NZ_JABSOE010000001.1 Phocaeicola faecicola strain AGMB03916 AGMB03916-1, whole genome shotgun sequence  contig_100
+gtdb_genomes_reps_r214/database/GCF/021/730/445/GCF_021730445.1_genomic.fna.gz  assembly.fasta     92.37   1.52    57.72   NZ_JADNRM010000001.1 Phocaeicola faecalis strain FXJYN30E22 Scaffold1, whole genome shotgun sequence    contig_100
+gtdb_genomes_reps_r214/database/GCA/902/363/135/GCA_902363135.1_genomic.fna.gz  assembly.fasta     95.79   2.12    89.79   CABIZF010000001.1 Lachnospiraceae bacterium isolate MGYG-HGUT-00092 genome assembly, contig: .20287_6_63.1, whole genome shotgun sequence       contig_1001
+gtdb_genomes_reps_r214/database/GCA/009/929/715/GCA_009929715.1_genomic.fna.gz  assembly.fasta     99.11   0.59    17.24   RZZX01000132.1 MAG: Bacteroidia bacterium isolate INTA.CYC.015 contig-100_10062, whole genome shotgun sequence  contig_1002
+gtdb_genomes_reps_r214/database/GCF/001/314/995/GCF_001314995.1_genomic.fna.gz  assembly.fasta     98.43   1.47    81.59   NZ_CP012938.1 Bacteroides ovatus strain ATCC 8483 chromosome, complete genome   contig_1002
+gtdb_genomes_reps_r214/database/GCA/900/555/635/GCA_900555635.1_genomic.fna.gz  assembly.fasta     98.10   0.36    18.28   USLU01000001.1 uncultured Bacteroides sp. isolate UMGS1845 genome assembly, contig: NODE_7_length_223807_cov_5.96235, whole genome shotgun sequence     contig_1002
 
 
 ```
