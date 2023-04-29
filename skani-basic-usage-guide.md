@@ -46,7 +46,7 @@ skani sketch genome1.fa genome2.fa ... -o database
 skani search -d database query1.fa query2.fa ...  -o output.txt
 ```
 `search` is a memory efficient method of calculating ANI against a large reference database. Searching against
-the GTDB database (> 65000 genomes) takes only 4.5 GB of memory using `search`. This is achieved by only
+the GTDB database (> 65000 genomes) takes only 6 GB of memory using `search`. This is achieved by only
 fully loading genomes that pass a filter into memory, and discarding the index after each query is done. 
 
 **The parameters for `search` are obtained from the parameters used for the `sketch` option**, so if you sketch with say `-c 60` for the `sketch` option, this will be implied in the `search` option. 
