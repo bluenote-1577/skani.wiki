@@ -1,6 +1,6 @@
-**UPDATE, April 28 2023: the gtdb database has recently been updated to r214 -- it now has 85,205 genomes. Some of the tutorial results may show older GTDB versions.**
+**UPDATE, April 28 2023: the gtdb database has recently been updated to r214 -- it now has 85,205 genomes!**
 
-The following tutorial shows how to set up a large database for skani to search against (> 80,000 genomes).
+The following tutorial shows how to set up a large database for skani to search against (> 85,000 genomes).
 
 Requirements
 * skani is installed and in PATH (i.e. typing `skani -h` works). See skani's README for how to install skani. 
@@ -15,7 +15,7 @@ We will work with the [GTDB](https://gtdb.ecogenomic.org/) representative databa
 
 ### 1. Download the GTDB database and unzip it. 
 
-The database is > 60 GB compressed, so this may take a while to download and unzip.
+The database is > 70 GB compressed, so this may take a while to download and unzip.
 
 ```sh 
 #old version
