@@ -6,11 +6,11 @@
 
 We found that skani's default ANI estimation can be slightly biased upwards in certain ranges and for eukaryotic MAGs. See the extended figures in our paper for more insight on skani's ANI estimate as a function of true ANI. 
 
-1. Lowering `-c` **sometimes** gives a more accurate estimate, but not always. In fact, there are cases where it gives a **worse estimate**.
+1. Lowering `-c` **sometimes** gives a more accurate **ANI** estimate, but not always. In fact, there are cases where it gives a **worse estimate**.
 
-2. However, we found that lowering the -c parameter **almost always** makes the AF calculation more accurate, so consider this if AF is something you care about. For default c = 125, AF gets less accurate as ANI decreases; **you should probably lower -c for ANI < 90% to get accurate AFs**. 
+2. However, we found that lowering the -c parameter **almost always** makes the **AF** calculation more accurate, so consider this if AF is something you care about. For default c = 125, AF gets less accurate as ANI decreases; **you should probably lower -c for ANI < 95% to get more accurate AFs**. 
 
-We found that `--slow`, which is an alias for `-c 30`, works relatively well for AF, and **sometimes** for ANI. This will make skani approximately 4 times slower, though. 
+We found that `--slow`, which is an alias for `-c 30`, works relatively well for AF for very fragmented and more distant genomes. It actually has slightly worse accuracy than with defaults and will make skani approximately 4 times slower, though. 
 
 It is important to remember that skani is still a noisier algorithm than an actual base-level alignment algorithm, so if you want the most precise and accurate measurements, consider using a mummer based method like ANIm. 
 
@@ -20,11 +20,13 @@ If you want skani to run faster, the main parameter to adjust is the `-c` parame
 
 For nice genomes of ANI > 95% (> 10kb N50, not too fragmented), c can be comfortably made higher up to 200 or even 300. ANI will get slightly less accurate (and biased upwards), but aligned fraction may be much less accurate. 
 
+In skani v0.1.2, see `skani dist -h` for information on the pre-set values of `--slow, --medium, --fast` corresponding to c = 30, 70, and 200. 
+
 # ANI debiasing by trained regression
 
 Since v0.1.0, skani outputs a more accurate ANI by debiasing an initial ANI estimate using a trained regression model. This model is trained on bacterial MAGs, but it seems to work quite well on even complete genomes, and eukaryotes as well. 
 
-The debiasing step is turned on when the genomes are large enough or if `c >= 70`. The default parameters enable the debiasing step. We've found that this step is helpful most of the time, but turning off ANI debiasing using the `--no-learned-ani` command may be beneficial in edge cases. 
+The debiasing step is turned on when there are > 150,000 bases mapped between the genomes and if `c >= 70`. In particular, the default parameters enable the debiasing step. We've found that this step is helpful most of the time, but turning off ANI debiasing using the `--no-learned-ani` command may be beneficial in edge cases. 
 
 Let us know if you find that the debiasing procedure is giving weird results, as this feature is still quite new. 
 
@@ -53,12 +55,21 @@ For parameters:
 
 # Indexing 
 
-## Marker index (inverted index)
-The ``--marker-index`` option is available for `skani dist` and `skani search`. This loads all marker k-mers into a hash table for constant time filtering. This is turned off if less than 100 query files are input and the `--qi` option is not enabled. Otherwise, it is turned on automatically. 
+## --marker-index (inverted index) (changing in skani v0.1.2)
+The ``--marker-index`` option is available for `skani dist` and `skani search`. This loads all marker k-mers into a hash table for constant time filtering. This is turned on automatically if:
 
-Importantly, if `--marker-index` is enabled, whether automatically (i.e. > 100 query genomes or `--qi` is enabled) or not, make sure your genomes (or contigs if using `--qi`) have enough marker k-mers available, otherwise the genomes/contigs may get filtered out. By default, `-m` is 1000, so there is 1 marker per 1000 bases. We advise having at least 20 markers per genome, so consider decreasing `-m` is you're using `--qi` with small contigs. 
+1. more than 100 query files are input 
+2. the `--qi` option is enabled. 
 
-Building the table can take up to a minute (for large databases), and the table itself is ~10 GB for 65000 genomes with default parameters. Consider changing the `-m` option, which is inversely proportional to the memory of this table, if memory is an issue. 
+Otherwise, it is disabled. 
+
+Importantly, if `--marker-index` is enabled, whether automatically or not, make sure your genomes (or contigs if using `--qi`) have enough marker k-mers available, otherwise the genomes/contigs may get filtered out if no markers are shared between the genomes. By default, `-m` is 1000, so there is 1 marker per 1000 bases. 20 markers per genome is a safe, conservative value for comparing at the species level, so consider decreasing `-m` is you're using `--qi` with small contigs. 
+
+Building the table can take up to a minute (for large databases), and the table itself is ~10 GB for gtdb-r207 (65k genomes) and ~20 GB for gtdb-r214. Consider changing the `-m` option, which is inversely proportional to the memory of this table, if memory is an issue. 
+
+## --no-marker-index (since skani v0.1.2)
+
+In skani v0.1.2, we changed the `--marker-index` option to `--no-marker-index`, which just reverses the behavior (i.e. it now controls whether or not you disable the index). The same rules for automatic inverted indexing still applies. 
 
 ## keep-refs
 
@@ -89,4 +100,4 @@ You can use a higher value of `-s` if you're only interested in comparing more s
 
 This cutoff is only **approximate**. If the true predicted ANI is greater than `-s`, but the putative is smaller than `-s`, the calculation *does not proceed*. Therefore, too high `-s` and you'll lose sensitivity. The reverse also holds: a putative ANI can be greater than `-s` but the true predicted can be less than `-s`, in which case calculation still proceeds.
 
-We don't recommend a lower value of `-s` unless you know what you're doing, since ANI calculations under 80% will be bad with default parameters.
+We don't recommend a lower value of `-s` unless you know what you're doing, since ANI calculations under 80% will be bad with default parameters. 
