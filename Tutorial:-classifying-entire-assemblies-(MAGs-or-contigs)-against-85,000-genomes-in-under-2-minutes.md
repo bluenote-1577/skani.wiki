@@ -133,7 +133,7 @@ As expected, bases **69kb - 90ish kb** on the contig mapped to both genomes very
 
 ### Spoiler: what was this element?
 
-I blasted the 69kb - 90kb region of this contig and it had 100% aligned fraction and 99% sequence identity to a 400 kb phage; we found a prophage!
+I blasted the 69kb - 90kb region of this contig, and it had **100% aligned fraction and 99% sequence identity to a 400 kb phage** -- we found a prophage!
 
 **Key takeaway**: Because skani is an approximate mapper, it is able to give some information about sequence homology and can unveil conserved elements.
 
