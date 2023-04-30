@@ -102,12 +102,12 @@ In this example, of the ~3700 contigs, 3133 of them had a hit against the GTDB-d
 
 **Tip for low-memory usage:** in skani v0.1.2, you can use the `--no-marker-index` option to reduce memory to about ~6 GB at the cost of making the search much slower. You can also make the `-m` parameter larger, but this will make classification worse for smaller contigs. 
 
-## Aside: Conserved region given by aligned fraction information for contig_1002
+## Aside: "Conserved" region given by aligned fraction information for contig_1002
 
 Why did the previous contig_1002 map to at least 3 genomes quite well? This contig is ~ 120kb long, so this is a non-trivial amount of mapping to all 3 genomes. We can make a guess as to what's going on here:
 
 1. Some sort of recombination between two Bacteroides organisms possibly in the sample
-2. A long shared conserved element (mobile? contamination?)
+2. A long shared "conserved" element (mobile? contamination?)
 3. A misassembly by metaFlye caused a chimeric contig for two Bacteroides organisms
 
 All three of these Bacteroides genomes have < 75% ANI with respect to each other (as given by BLAST-based ANI). Without further investigation, 2. seems likely as 17.24% and 15.85% are suspiciously similar -- perhaps the same region is being aligned to both genomes?
@@ -131,7 +131,11 @@ Notice the 69kb - 90ish kb mappings in the 7th and 8th column for both mappings.
 
 As expected, bases **69kb - 90ish kb** on the contig mapped to both genomes very well, but had little sequence homology outsides these two bases. It appears that bases 69kb - 89kb on the contig is some sort of conserved element. 
 
-**Key takeaway**: This example shows how skani's aligned fraction output can be useful. It also shows the importance of thresholding aligned fraction if you care about classification. 
+### Spoiler: what was this element?
+
+I blasted the 69kb - 90kb region of this contig and it had 100% aligned fraction and 99% sequence identity to a 400 kb phage; we found a prophage!
+
+**Key takeaway**: Because skani is an approximate mapper, it is able to give some information about sequence homology and can unveil conserved elements.
 
 You can try looking at the results file from this assembly; it is **littered** with examples of contigs mapping to multiple different genera with > 95% ANI:
 ```
@@ -148,4 +152,4 @@ gtdb_genomes_reps_r214/database/GCF/000/614/185/GCF_000614185.1_genomic.fna.gz	a
 gtdb_genomes_reps_r214/database/GCF/000/012/825/GCF_000012825.1_genomic.fna.gz	assembly.fasta	89.18	0.43	33.54	NC_009614.1 Phocaeicola vulgatus ATCC 8482, complete sequence	contig_103
 ```
 
-All of the above results are for one contig: contig_103. skani thus also has an interesting ability to find highly conserved elements very efficiently.
+All of the above results are for one contig: contig_103. skani thus also has an interesting ability to find highly conserved elements very efficiently. Interestingly, the conserved element in contig_103 had no viral hit for the blastn database. 
