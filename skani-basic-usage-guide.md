@@ -30,14 +30,20 @@ skani dist --ci sketch_folder/genome1.fa.sketch sketch_folder/genome2.fa.sketch
 # turn off the ANI debiasing step
 skani dist query1.fa ref1.fa --no-learned-ani
 
-# only compare contigs with >= 90% estimate ANI
-skani dist --qi query.fa --ri ref.fa -s 90
+# only compare small contigs with >= 90% estimated ANI 
+# use -m 300 for better filtering on small contigs
+skani dist --qi query.fa --ri ref.fa -s 90 -m 300
 ```
 
 `dist` computes ANI between all queries and all references. `dist` loads all reference and query genomes into memory. 
-If you're searching against a database, `search` can use much less memory (see below). With default settings, the entire GTDB database (65000 bacterial genomes) takes about 95 GB of RAM with `dist`. 
+If you're searching against a database, `search` can use much less memory (see below). With default settings, the entire GTDB-R207 database (65000 bacterial genomes) takes about 95 GB of RAM with `dist`. 
 
-All skani ANI calculations, including `dist`, turns on a trained ANI debiasing step to make ANI more accurate. See the [advanced usage guide](https://github.com/bluenote-1577/skani/wiki/skani-advanced-usage-guide) for more information. 
+All skani ANI calculations, including `dist`, turns on a trained ANI debiasing step to make ANI more accurate. 
+See the [advanced usage guide](https://github.com/bluenote-1577/skani/wiki/skani-advanced-usage-guide) for information on optimally using skani when
+
+* genomes are small (`-m` parameter becomes important)
+* genomes are very fragmented (`-c` becomes important)
+* and more.
 
 ## skani search - memory-efficient ANI database queries
 
