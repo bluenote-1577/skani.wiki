@@ -96,7 +96,7 @@ For distant genomes, the aligned fraction output becomes more accurate as `c` ge
 
 The option `-s` controls for an approximate ANI cutoff. Computations proceed only if the putative ANI (obtained by k-mer max-containment index) is higher than `-s`. By default, this is 80 (80%) for ANI.  
 
-A value of -s below 80% will usually not work, since k-mer based ANI estimation doesn't go below 80% very well. I would not recommend lowering -s. 
+A value of -s below 80% will not work well unless you're using the `--slow` option (lower value of `-c`). With default parameters, lowering -s will likely do nothing except making your calculations slower. 
 
 You can use a higher value of `-s` if you're only interested in comparing more similar strains. **You will need enough marker k-mers, i.e. -m to be set high enough. ** See **ANI calculations for small genomes/reads** on how to set -m. 
 
