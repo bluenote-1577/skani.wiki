@@ -29,6 +29,9 @@ skani dist --ci sketch_folder/genome1.fa.sketch sketch_folder/genome2.fa.sketch
 
 # turn off the ANI debiasing step
 skani dist query1.fa ref1.fa --no-learned-ani
+
+# only compare contigs with >= 90% estimate ANI
+skani dist --qi query.fa --ri ref.fa -s 90
 ```
 
 `dist` computes ANI between all queries and all references. `dist` loads all reference and query genomes into memory. 
@@ -64,6 +67,7 @@ skani triangle -l list_of_genomes.txt -o sparse_matrix.txt --sparse
 
 # output square matrix
 skani triangle genome1.fa genom2.fa genome3.fa --full-matrix 
+
 ```
 
 `triangle` outputs a lower-triangular matrix in [phyllip format](https://mothur.org/wiki/phylip-formatted_distance_matrix/). The ANI is output to stdout or the file specified. The aligned fraction is also output in a separate file with the suffix `.af` attached.
