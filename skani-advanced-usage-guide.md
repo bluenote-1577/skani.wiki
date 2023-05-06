@@ -6,21 +6,19 @@
 
 We found that skani's default ANI estimation can be slightly biased upwards in certain ranges and for eukaryotic MAGs. See the extended figures in our paper for more insight on skani's ANI estimate as a function of true ANI. 
 
-1. Lowering `-c` **sometimes** gives a more accurate **ANI** estimate, but not always. In fact, there are cases where it gives a **worse estimate**.
+1. Lowering `-c` **sometimes** gives a more accurate ANI estimate, but not always. In fact, there are cases where it gives a **worse estimate**.
 
 2. However, we found that lowering the -c parameter **almost always** makes the **AF** calculation more accurate, so consider this if AF is something you care about. For default c = 125, AF gets less accurate as ANI decreases; **you should probably lower -c for ANI < 95% to get more accurate AFs**. 
 
-We found that `--slow`, which is an alias for `-c 30`, works relatively well for AF for very fragmented and more distant genomes. It actually has slightly worse accuracy than with defaults and will make skani approximately 4 times slower, though. 
+## Pre-set values for `c`
+
+In skani v0.1.2, see `skani dist -h` for information on the pre-set values of `--slow, --medium, --fast` corresponding to c = 30, 70, and 200.
+
+1. `--slow` gives good AFs but has worse accuracy unless the genomes are very fragmented (< 3kb N50) or very distant (low ANI).  
+2. `--medium` seems to work okay for decently fragmented MAGs and more distant genomes; may slightly underestimate ANI on higher-quality genomes though. 
+3. `--fast` is twice as fast and memory-efficient. Works okay for higher N50 and higher ANI (> 10kb N50, > 95% ANI) and if AF isn't as important. 
 
 It is important to remember that skani is still a noisier algorithm than an actual base-level alignment algorithm, so if you want the most precise and accurate measurements, consider using a mummer based method like ANIm. 
-
-## Speed tradeoffs with the -c parameter
-
-If you want skani to run faster, the main parameter to adjust is the `-c` parameter. skani's speed and memory efficiency are inversely proportional to c, so increasing c by 2x means 2x faster and less memory. As a default, c = 125. 
-
-For nice genomes of ANI > 95% (> 10kb N50, not too fragmented), c can be comfortably made higher up to 200 or even 300. ANI will get slightly less accurate (and biased upwards), but aligned fraction may be much less accurate. 
-
-In skani v0.1.2, see `skani dist -h` for information on the pre-set values of `--slow, --medium, --fast` corresponding to c = 30, 70, and 200. 
 
 # ANI debiasing by trained regression
 
@@ -56,7 +54,7 @@ For parameters:
 # Indexing 
 
 ## --marker-index (inverted index) (changing in skani v0.1.2)
-The ``--marker-index`` option is available for `skani dist` and `skani search`. This loads all marker k-mers into a hash table for constant time filtering. This is turned on automatically if:
+The ``--marker-index`` option is available for `skani dist` and `skani search`. This loads all marker k-mers into a hash table (i.e. an inverted index) for constant time filtering. This is turned on automatically if:
 
 1. more than 100 query files are input 
 2. the `--qi` option is enabled. 
@@ -98,7 +96,7 @@ The option `-s` controls for an approximate ANI cutoff. Computations proceed onl
 
 A value of -s below 80% will not work well unless you're using the `--slow` option (lower value of `-c`). With default parameters, lowering -s will likely do nothing except making your calculations slower. 
 
-You can use a higher value of `-s` if you're only interested in comparing more similar strains. **You will need enough marker k-mers, i.e. -m to be set high enough. ** See **ANI calculations for small genomes/reads** on how to set -m. 
+You can use a higher value of `-s` if you're only interested in comparing more similar strains. **You will need enough marker k-mers, i.e. -m to be set high enough. See **ANI calculations for small genomes/reads** on how to set -m. 
 
 This cutoff is only **approximate**. If the true predicted ANI is greater than `-s`, but the putative is smaller than `-s`, the calculation *does not proceed*. Therefore, too high `-s` and you'll lose sensitivity. The reverse also holds: a putative ANI can be greater than `-s` but the true predicted can be less than `-s`, in which case calculation still proceeds.
 
