@@ -38,6 +38,8 @@ skani dist --qi query.fa --ri ref.fa -s 90 -m 300
 `dist` computes ANI between all queries and all references. `dist` loads all reference and query genomes into memory. 
 If you're searching against a database, `search` can use much less memory (see below). With default settings, the entire GTDB-R207 database (65000 bacterial genomes) takes about 95 GB of RAM with `dist`. 
 
+If you want to do all-to-all comparisons for the same set of genomes `g1.fa g2.fa g3.fa`, use `skani triangle g1.fa g2.fa g3.fa -E` instead of `skani dist -q g1.fa g2.fa g3.fa -r g1.fa g2.fa g3.fa` -- it is 2x faster. 
+
 All skani ANI calculations, including `dist`, turns on a trained ANI debiasing step to make ANI more accurate. 
 See the [advanced usage guide](https://github.com/bluenote-1577/skani/wiki/skani-advanced-usage-guide) for information on optimally using skani when
 
@@ -79,5 +81,7 @@ skani triangle genome1.fa genom2.fa genome3.fa --full-matrix
 `triangle` outputs a lower-triangular matrix in [phyllip format](https://mothur.org/wiki/phylip-formatted_distance_matrix/). The ANI is output to stdout or the file specified. The aligned fraction is also output in a separate file with the suffix `.af` attached.
 
 `triangle` avoids doing n^2 computations and only does n(n-1)/2 computations as opposed to `dist`, so it is more efficient. It also sets some smarter default parameters for all-to-all search.
+
+For very large data sets, **use -E or --sparse instead**, which only outputs non-zero entries in an edge-list output. 
 
 `triangle` loads all genome indices into memory. For doing comparisons on massive data sets, see the Advanced section for suggestions on reducing memory cost.
