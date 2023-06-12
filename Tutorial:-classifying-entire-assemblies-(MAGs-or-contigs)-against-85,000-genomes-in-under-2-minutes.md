@@ -133,9 +133,9 @@ As expected, bases **69kb - 90ish kb** on the contig mapped to both genomes very
 
 ### Spoiler: what was this element?
 
-I blasted the 69kb - 90kb region of this contig, and it had **100% aligned fraction and 99% sequence identity to a 400 kb phage** -- we found a prophage!
+I blasted the 69kb - 90kb region of this contig, and it had **100% aligned fraction and 99% sequence identity to a 400 kb phage** -- it looks like we found some sort of mobile viral element.
 
-**Key takeaway**: Because skani is an approximate mapper, it is able to give some information about sequence homology and can unveil conserved elements.
+**Key takeaway**: Because skani is an approximate mapper, it is able to give some information about sequence homology and can unveil "conserved elements".
 
 You can try looking at the results file from this assembly; it is **littered** with examples of contigs mapping to multiple different genera with > 95% ANI:
 ```
@@ -152,4 +152,4 @@ gtdb_genomes_reps_r214/database/GCF/000/614/185/GCF_000614185.1_genomic.fna.gz	a
 gtdb_genomes_reps_r214/database/GCF/000/012/825/GCF_000012825.1_genomic.fna.gz	assembly.fasta	89.18	0.43	33.54	NC_009614.1 Phocaeicola vulgatus ATCC 8482, complete sequence	contig_103
 ```
 
-All of the above results are for one contig: contig_103. skani thus also has an interesting ability to find highly conserved elements very efficiently. Interestingly, the conserved element in contig_103 had no viral hit for the blastn database. 
+All of the above results are for one contig: contig_103. skani thus also has an interesting ability to find highly conserved elements very efficiently. 
