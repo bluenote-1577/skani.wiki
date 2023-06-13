@@ -2,8 +2,6 @@
 
 ## skani bias, accuracy, and AF with the -c parameter
 
-**NOTE: since v0.1.0, skani now has a debiasing step, which makes ANI estimates more accurate within the ranges of ~92-98% ANI for prokaryotic MAGs. See "ANI debiasing by trained regression" below**.
-
 We found that skani's default ANI estimation can be slightly biased upwards in certain ranges and for eukaryotic MAGs. See the extended figures in our paper for more insight on skani's ANI estimate as a function of true ANI. 
 
 1. Lowering `-c` **sometimes** gives a more accurate ANI estimate, but not always. In fact, there are cases where it gives a **worse estimate**.
@@ -12,13 +10,12 @@ We found that skani's default ANI estimation can be slightly biased upwards in c
 
 ## Pre-set values for `c`
 
-In skani v0.1.2, see `skani dist -h` for information on the pre-set values of `--slow, --medium, --fast` corresponding to c = 30, 70, and 200.
+The default value of `c` is 125. Since skani v0.1.2, see `skani dist -h` for information on the pre-set values of `--slow, --medium, --fast` corresponding to c = 30, 70, and 200. 
 
-1. `--slow` gives good AFs but has worse accuracy unless the genomes are very fragmented (< 3kb N50) or very distant (low ANI).  
-2. `--medium` seems to work okay for decently fragmented MAGs and more distant genomes; may slightly underestimate ANI on higher-quality genomes though. 
-3. `--fast` is twice as fast and memory-efficient. Works okay for higher N50 and higher ANI (> 10kb N50, > 95% ANI) and if AF isn't as important. 
-
-It is important to remember that skani is still a noisier algorithm than an actual base-level alignment algorithm, so if you want the most precise and accurate measurements, consider using a mummer based method like ANIm. 
+1. `DEFAULT` (`-c 125`) is somewhere between `--medium` and `--fast`. 
+2. `--slow` (`-c 30`) gives good AFs but has worse accuracy unless the genomes are very fragmented (< 3kb N50) or very distant (low ANI).  
+3. `--medium` (`-c 70`) seems to work okay for decently fragmented MAGs and more distant genomes; may slightly underestimate ANI on higher-quality genomes though. 
+4. `--fast` (`-c 200`) is twice as fast and memory-efficient. Works okay for higher N50 and higher ANI (> 10kb N50, > 95% ANI) and if AF isn't as important. 
 
 # ANI debiasing by trained regression
 
@@ -40,9 +37,9 @@ skani is not necessarily designed for comparing long-reads or very small contigs
 
 For small contigs or long-reads, here are some suggestions:
 
-1. **Make sure to use the `--qi` option for `skani search` or `skani dist` if your contigs/reads are all in one file.**
-2. `skani dist` will be **much** faster than `skani search` if you are using long-reads, since the bottleneck will be loading genomes into memory. 
-3. If memory is a bottleneck, try `skani search --keep-refs` for a memory-efficient compromise; this keeps loaded genomes that pass the filter in memory so you don't have to reload the same genomes over again. 
+1. **Make sure to use the `--qi` or `--ri` options for `skani search` or `skani dist` if your contigs/reads are all in one file.**
+2. `skani dist` will be **much** faster than `skani search` if you are using long-reads/small contigs, since the bottleneck will be loading genomes into memory. 
+3. If searching against a database and memory is a bottleneck, try `skani search --keep-refs` for a memory-efficient compromise; this keeps loaded genomes that pass the filter in memory so you don't have to reload the same genomes over again. 
 
 For parameters:
 
@@ -51,23 +48,20 @@ For parameters:
 3. skani currently loads each query file entirely into memory instead of processing one read at a time. Consider splitting large sets of reads. 
 4. Setting `-s` to higher values, e.g. `-s 92` is strongly recommended if using the `--keep-refs option`, otherwise you will get many spurious matches. 
 
-# Indexing 
+# Inverted Indexing and filtering of genomes
 
-## --marker-index (inverted index) (changing in skani v0.1.2)
-The ``--marker-index`` option is available for `skani dist` and `skani search`. This loads all marker k-mers into a hash table (i.e. an inverted index) for constant time filtering. This is turned on automatically if:
+skani uses an inverted index for k-mer filtering. This loads all marker k-mers into a hash table (i.e. an inverted index). This is turned on automatically if:
 
-1. more than 100 query files are input 
+1. more than 100 query files are input OR
 2. the `--qi` option is enabled. 
 
-Otherwise, it is disabled. 
+Otherwise, it is disabled and we do a linear filtering step instead. 
 
-Importantly, if `--marker-index` is enabled, whether automatically or not, make sure your genomes (or contigs if using `--qi`) have enough marker k-mers available, otherwise the genomes/contigs may get filtered out if no markers are shared between the genomes. By default, `-m` is 1000, so there is 1 marker per 1000 bases. 20 markers per genome is a safe, conservative value for comparing at the species level, so consider decreasing `-m` is you're using `--qi` with small contigs. 
+If the inverted index is enabled, make sure your genomes (or contigs if using `--qi`) have enough marker k-mers available, otherwise the genomes/contigs may get filtered out if no markers are shared between the genomes. 
 
-Building the table can take up to a minute (for large databases), and the table itself is ~10 GB for gtdb-r207 (65k genomes) and ~20 GB for gtdb-r214. Consider changing the `-m` option, which is inversely proportional to the memory of this table, if memory is an issue. 
+By default, `-m` is 1000, so there is 1 marker per 1000 bases. 20 markers per genome is a safe, conservative value for comparing at the species level, so consider decreasing `-m` is you're using `--qi` with small contigs. 
 
-## --no-marker-index (since skani v0.1.2)
-
-In skani v0.1.2, we changed the `--marker-index` option to `--no-marker-index`, which just reverses the behavior (i.e. it now controls whether or not you disable the index). The same rules for automatic inverted indexing still applies. 
+Building the table can take up to a minute (for large databases), and the table itself is ~10 GB for gtdb-r207 (65k genomes) and ~20 GB for gtdb-r214. Consider changing the `-m` option, which is inversely proportional to the memory of this table, if memory is an issue. Alternatively, consider the `--no-marker-index` option if you want to be careful but at much slower.  
 
 ## keep-refs
 
