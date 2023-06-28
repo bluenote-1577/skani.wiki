@@ -94,3 +94,8 @@ You can use a higher value of `-s` if you're only interested in comparing more s
 
 This cutoff is only **approximate**. If the true predicted ANI is greater than `-s`, but the putative is smaller than `-s`, the calculation *does not proceed*. Therefore, too high `-s` and you'll lose sensitivity. The reverse also holds: a putative ANI can be greater than `-s` but the true predicted can be less than `-s`, in which case calculation still proceeds.
 
+# Robust and Median options
+
+In skani v0.1.0 - v0.1.4, the `--median` and `--robust` options **bias the ANI upwards a decent amount** (95% -> 96% happens, for example). They may sometimes give more concordant clusterings, but I recommend only using these options if you are fine with a decent amount of bias. 
+
+In skani v0.1.5 and onwards, `--robust` will have slightly less bias (learned ANI regression will be turned on; it was not turned on before). Until then, be use these options at your own risk. 
