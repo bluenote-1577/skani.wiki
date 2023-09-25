@@ -11,8 +11,6 @@ What we will do
 * set up the [GTDB](https://gtdb.ecogenomic.org/) representative database, a large database with > 85,000 genomes, from scratch
 * show how skani can search genomes/MAGs against the gtdb database in seconds
 
-We will work with the [GTDB](https://gtdb.ecogenomic.org/) representative database, a large database with > 85,000 genomes. 
-
 ### 1. Download the GTDB database and unzip it. 
 
 The database is > 70 GB compressed, so this may take a while to download and unzip.
@@ -23,7 +21,7 @@ The database is > 70 GB compressed, so this may take a while to download and unz
 #tar -xf gtdb_genomes_reps_r207.tar.gz
 
 #new version
-wget https://data.gtdb.ecogenomic.org/releases/release214/214.0/genomic_files_reps/gtdb_genomes_reps_r214.tar.gz
+wget https://data.gtdb.ecogenomic.org/releases/release214/214.1/genomic_files_reps/gtdb_genomes_reps_r214.tar.gz
 tar -xf gtdb_genomes_reps_r214.tar.gz
 ```
 
