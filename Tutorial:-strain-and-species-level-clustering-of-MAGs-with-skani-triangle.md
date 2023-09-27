@@ -29,7 +29,7 @@ Now we will have to calculate ANI between all genomes. This is equivalent to con
 
 ```sh
 skani triangle skani-test/2328/* -t (threads) > skani_matrix.txt
-skani triangle skani-test/2328/* -t (threads) --robust > robust_skani_matrix.txt
+#skani triangle skani-test/2328/* -t (threads) --robust > robust_skani_matrix.txt
 
 #optional if you have Mash installed
 mash triangle skani-test/2328/* -p (threads) > mash_matrix.txt
@@ -42,7 +42,7 @@ fastANI --rl genome_list.txt --ql genome_list.txt --matrix -o fastani -t (thread
 
 with the `(threads)` replaced by the number of threads you want to use for computing the ANI similarity matrix.
 
-The output `skani_matrix.txt` is a lower-triangular [phyllip](https://mothur.org/wiki/phylip-formatted_distance_matrix/) matrix that we can process. With 20 threads, this took my workstation about ~4 seconds. Mash took about ~1 second. FastANI takes about ~200 seconds for me, so I would skip this commputation if you don't have enough computing resources. 
+The output `skani_matrix.txt` is a lower-triangular [phyllip](https://mothur.org/wiki/phylip-formatted_distance_matrix/) matrix that we can process. With 20 threads, this took my workstation about ~4 seconds. Mash took about ~1 second. FastANI takes about ~200 seconds for me, so I would skip this computation if you don't have enough computing resources. 
 
 The first line uses skani to construct an all-to-all ANI matrix. The second line uses the `--robust` option, which calculates the ANI by trimming off the bottom 90th and upper 10th quantile nucleotide identity estimates. This option biases the ANI upwards (e.g. a 99% ANI may appear to be 99.5% for the --robust option), but may be a useful option to play around with. Likewise, the `--median` option may be of interest. 
 
