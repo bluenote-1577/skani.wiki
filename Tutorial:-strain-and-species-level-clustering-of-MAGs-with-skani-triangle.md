@@ -58,7 +58,7 @@ wget https://raw.githubusercontent.com/bluenote-1577/skani/main/scripts/clusterm
 Make sure the python libraries outlined in the Requirements are installed, then specify one of the following commands to visualize the clustered ANI matrix
 ```sh
 python clustermap_triangle.py skani_matrix.txt 3
-python clustermap_triangle.py robust_skani_matrix.txt 3
+#python clustermap_triangle.py robust_skani_matrix.txt 3
 
 #if the Mash ANI matrix was calculated
 python clustermap_triangle.py mash_matrix.txt 3
