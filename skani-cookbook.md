@@ -1,4 +1,4 @@
-## skani cookbook - common use cases
+# skani cookbook - common use cases
 
 This cookbook presents some examples of common use cases for skani and how to set parameters. 
 
