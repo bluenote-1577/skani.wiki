@@ -84,7 +84,7 @@ For example, the supplied genome `refs/MN-03.fa` is a Klebsiella Pneumoniae geno
 
 For distant genomes, the aligned fraction output becomes more accurate as `c` gets smaller. However, decreasing `c` may *not necessarily* make high ANI calculations more accurate. Nevertheless, I would not recommend ANI comparisons for genomes with < 75% ANI using skani. 
 
-# Comparing only high ANI genomes with -s
+# Screening: comparing only high ANI genomes with -s
 
 The option `-s` controls for an approximate ANI cutoff. Computations proceed only if the putative ANI (obtained by k-mer max-containment index) is higher than `-s`. By default, this is 80 (80%) for ANI.  
 
