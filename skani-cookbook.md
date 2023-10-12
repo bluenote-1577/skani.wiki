@@ -14,7 +14,7 @@ skani search genomes_in_a_folder/* -d database > results.tsv
 
 * skani's defaults usually work fine for bacterial/archaeal genomes
 * the `-l` option takes each genome file as a line in a text file
-* `search` uses less memory and is fast for querying a few genomes
+* `search` uses less memory and is fast for querying a few genomes. Use `dist` for querying many genomes or contigs. 
 
 ## All-to-all bacterial/archaeal species-level (>95% ANI) comparison for dereplication
 
@@ -39,8 +39,24 @@ skani triangle viruses.fna -i -m 200 --slow (OR --medium) -t (threads) -E --fast
 ```
 **Important points**
 * `-i` uses contigs within the fasta file for comparison
-* `-m 200` sets marker k-mers to appear 1/200 bases. We want genomes to have ~ 20 marker k-mers for good screening. Large contigs -> set this higher. Small contigs -> set this smaller. 
+* `-m 200` sets marker k-mers to appear 1/200 bases. Genome length / `-m` should ideally be > 20. Large contigs -> set this higher. Small contigs -> set this smaller. 
 * small genomes may benefit from the `--slow` or `--medium` options. This sets `-c` to be smaller and gives better AFs, and sometimes (but not always!) better ANIs.
 * `--faster-small` makes skani faster by using more aggressive ANI filtering. This helps for large data sets, optional on small ones. 
 * `-s 90` sets skani to screen comparisons for only approximately > 90% ANI. Feel free to set this higher or lower. Do not expect filtering 
 to be accurate for small genomes and < 85% ANI. 
+
+## Searching contigs/long-reads against genomes
+
+```sh
+skani sketch database_genomes/* -o database
+skani dist --qi -q my_contigs_or_reads.fasta -r database_genomes/* -t (THREADS) --faster-small -m 300 --medium (OR default) > results.tsv
+```
+**Important points**
+
+* contigs/reads < 500bp are ignored. short-reads do not work. 
+* when searching many small contigs or reads, `dist` is faster than `search`, but this depends on how large your database is and
+how many contigs you have. 
+* `--qi` makes your query files `-q` use individual sequences/contigs instead
+* `--faster-small` makes screening more aggressive but loses sensitivity on very small reads/contigs
+* `-m 300` gives better screening for small contigs/reads. Contig length / `-m` should ideally be > 20. 
+* consider `--medium` if your reads/contigs are small. Default may also be ok. 
