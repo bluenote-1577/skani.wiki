@@ -41,7 +41,7 @@ skani triangle viruses.fna -i -m 200 --slow (OR --medium) -t (threads) -E --fast
 * `-i` uses contigs within the fasta file for comparison
 * `-m 200` sets marker k-mers to appear 1/200 bases. Genome length / `-m` should ideally be > 20. Large contigs -> set this higher. Small contigs -> set this smaller. 
 * small genomes may benefit from the `--slow` or `--medium` options. This sets `-c` to be smaller and gives better AFs, and sometimes (but not always!) better ANIs.
-* `--faster-small` makes skani faster by using more aggressive ANI filtering. This helps for large data sets, optional on small ones. 
+* `--faster-small` makes skani faster by using more aggressive ANI filtering for very small genomes. This helps for large data sets, optional on small ones. 
 * `-s 90` sets skani to screen comparisons for only approximately > 90% ANI. Feel free to set this higher or lower. Do not expect filtering 
 to be accurate for small genomes and < 85% ANI. 
 
@@ -57,6 +57,6 @@ skani dist --qi -q my_contigs_or_reads.fasta -r database_genomes/* -t (THREADS) 
 * when searching many small contigs or reads, `dist` is faster than `search`, but this depends on how large your database is and
 how many contigs you have. 
 * `--qi` makes your query files `-q` use individual sequences/contigs instead
-* `--faster-small` makes screening more aggressive but loses sensitivity on very small reads/contigs
+* `--faster-small` makes screening more aggressive but loses sensitivity on very small reads/contigs. 
 * `-m 300` gives better screening for small contigs/reads. Contig length / `-m` should ideally be > 20. 
-* consider `--medium` if your reads/contigs are small. Default may also be ok. 
+* consider `--medium` or even `--slow` if your reads/contigs are small. Default may also be ok. 
