@@ -4,6 +4,10 @@ This cookbook presents some examples of common use cases for skani and how to se
 
 This is not a definitive guide but may be helpful for further investigation. See the [basic](https://github.com/bluenote-1577/skani/wiki/skani-basic-usage-guide) or [advanced](https://github.com/bluenote-1577/skani/wiki/skani-advanced-usage-guide) guides for documentation. 
 
+## General rule for parameter tuning
+
+For bacterial/archaeal/eukaryotic genomes: when in doubt, use the default parameters. 
+
 ## Searching bacterial/archaeal genomes against a large database
 
 ```sh
@@ -30,7 +34,7 @@ skani triangle -s 93 my_genome_folder/* -t (threads) -E --medium > results.tsv
 * `triangle` sets better defaults than `dist` for all-to-all comparison
 * `-s 93` means skani performs ANI computation only if the ANI is approximately > 93%, speeding up computation. This ensure genomes with close to 95% ANI get compared. Even `-s 95` is probably okay too. 
 * `-E` outputs results in a tsv format instead of a matrix format. 
-* `--medium` may give slightly more accurate results for very fragmented genomes at the cost of speed, but usually not a huge deal. 
+* `--medium` may give slightly more accurate results for very fragmented genomes or lower ANI genomes (~90%) at the cost of speed, but usually not a huge deal. 
 
 ## All-to-all comparison with lots of small contigs (e.g. viruses, plasmids)
 
