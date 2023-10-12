@@ -1,5 +1,17 @@
 # Adjusting memory/speed/accuracy tradeoffs 
 
+## IMPORTANT NOTE ON FINE-TUNING PARAMETERS
+
+When comparing
+
+- Bacterial
+- Archaeal
+- Small eukaryotic genomes
+
+**when in doubt, use the default parameters**. 
+
+We have engineered skani to work well with bacterial/archaeal/small eukaryotic genomes most of the time. We list below certain cases you may want to test out different parameters or fine-tune. 
+
 ## skani bias, accuracy, and AF with the -c parameter
 
 We found that skani's default ANI estimation can be slightly biased upwards in certain ranges and for eukaryotic MAGs. See the extended figures in our paper for more insight on skani's ANI estimate as a function of true ANI. 
