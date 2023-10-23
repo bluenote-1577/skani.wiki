@@ -23,7 +23,7 @@ skani search genomes_in_a_folder/* -d database > results.tsv
 ## All-to-all bacterial/archaeal species-level (>95% ANI) comparison for dereplication
 
 ```sh
-skani triangle -s 93 my_genome_folder/* -t (threads) -E > results.tsv 
+skani triangle -s 90 my_genome_folder/* -t (threads) -E > results.tsv 
 
 # OR
 
@@ -32,7 +32,7 @@ skani triangle -s 93 my_genome_folder/* -t (threads) -E --medium > results.tsv
 **Important points**
 
 * `triangle` sets better defaults than `dist` for all-to-all comparison
-* `-s 93` means skani performs ANI computation only if the ANI is approximately > 93%, speeding up computation. This ensure genomes with close to 95% ANI get compared. Even `-s 95` is probably okay too. 
+* `-s 93` or `-s 90` means skani performs ANI computation only if the ANI is approximately > 93/90%, speeding up computation. This ensure genomes with close to 95% ANI get compared. If you set -s to 95, you may screen out genomes with over 95 percent ANI. 
 * `-E` outputs results in a tsv format instead of a matrix format. 
 * `--medium` may give slightly more accurate results for very fragmented genomes or lower ANI genomes (~90%) at the cost of speed, but usually not a huge deal. 
 
