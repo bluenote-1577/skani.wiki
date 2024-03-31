@@ -1,5 +1,10 @@
 # Pre-sketched databases for skani
- 
+
+Pre-sketched databases for skani are available for download. These databases can be 
+
+* searched against in seconds with `skani search`
+* sketched files can also be used with `skani triangle` and `skani dist` if desired   
+
 ### Sketched GTDB-R214 database (85,205 bacteria/archaea species representative genomes)
 
 The database is 23 GB compressed and 51 GB uncompressed.
