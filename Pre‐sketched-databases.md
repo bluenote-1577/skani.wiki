@@ -9,6 +9,10 @@ Pre-sketched databases for skani are available for download. These databases can
 
 The database is 23 GB compressed and 51 GB uncompressed.
 
+#### Parameters:
+
+* Default: `-c 125, -m 1000`
+
 Download: https://storage.googleapis.com/skani_files/skani-gtdb-r214-sketch-v0.2.tar.gz 
 
 ```sh
