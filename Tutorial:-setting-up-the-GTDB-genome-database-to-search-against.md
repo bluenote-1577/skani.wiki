@@ -1,4 +1,20 @@
-The following tutorial shows how to set up a large database for skani to search against (> 85,000 genomes).
+The following tutorial shows how to search genomes with skani against a large database (> 85,000 genomes) in seconds.
+
+----------------------------
+### Update 2024-03-31: GTDB-R214 pre-sketched databases
+
+You can download a preprocessed version of the GTDB-R214 database for searching: [the .tar.gz file is available here](https://storage.googleapis.com/skani_files/skani-gtdb-r214-sketch-v0.2.tar.gz).
+
+```sh
+wget https://storage.googleapis.com/skani_files/skani-gtdb-r214-sketch-v0.2.tar.gz 
+tar -zxvf skani-gtdb-r214-sketch-v0.2.tar.gz
+
+skani search my_genome.fa -d skani-gtdb-r214-sketch-v0.2 -o results.tsv
+```
+
+The below tutorial will be faster if you already have the GTDB database available. 
+
+---------------------------
 
 Requirements
 * skani is installed and in PATH (i.e. typing `skani -h` works). See skani's README for how to install skani. 
