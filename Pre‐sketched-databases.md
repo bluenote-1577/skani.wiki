@@ -1,0 +1,15 @@
+# Pre-sketched databases for skani
+ 
+### Sketched GTDB-R214 database (85,205 bacteria/archaea species representative genomes)
+
+The database is 23 GB compressed and 51 GB uncompressed.
+
+Download: https://storage.googleapis.com/skani_files/skani-gtdb-r214-sketch-v0.2.tar.gz 
+
+```sh
+wget https://storage.googleapis.com/skani_files/skani-gtdb-r214-sketch-v0.2.tar.gz 
+tar -zxvf skani-gtdb-r214-sketch-v0.2.tar.gz
+
+skani search my_genome.fa -d skani-gtdb-r214-sketch-v0.2 -o results.tsv
+```
+
