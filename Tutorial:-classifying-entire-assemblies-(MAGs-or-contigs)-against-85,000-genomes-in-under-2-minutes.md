@@ -10,7 +10,7 @@ What we will do
 
 ## Use case 1: MAG classification 
 
-We already saw an example of this in [Tutorial: setting up the GTDB genome database to search against](https://github.com/bluenote-1577/skani/wiki/Tutorial:-setting-up-the-GTDB-genome-database-to-search-against). This time, if you want to classify multiple MAGs from a metagenomic assembly pipeline, simply run
+We already saw an example of this in [Tutorial: setting up the GTDB genome database to search against](https://github.com/bluenote-1577/skani/wiki/Tutorial:-setting-up-the-GTDB-genome-database-to-search-against). If you want to classify multiple MAGs from a metagenomic assembly pipeline, run
 
 ```sh
 skani search my_mag_folder/* -d gtdb_skani_database_ani -o results_file.txt -t 10
@@ -18,19 +18,19 @@ skani search my_mag_folder/* -d gtdb_skani_database_ani -o results_file.txt -t 1
 
 The `search` command can take multiple genomes at once, or even a list of genomes. See `skani search -h`.
 
-This will search each MAG in `my_mag_folder` against the GTDB database we've obtained (using 10 threads), with the same output format as previously discussed. Using standard guidelines, if the best match to your MAG has > 95% ANI and > 50% aligned fraction, then your MAG can quite confidently be assigned to this species. 
+This will search each MAG in `my_mag_folder` against the GTDB database (using 10 threads). Using standard guidelines, if the best match to your MAG has > 95% ANI and > 50% aligned fraction, then your MAG can be assigned to this species. 
 
-This workflow is magnitudes faster than [GTDB-tk](https://github.com/Ecogenomics/GTDBTk), a classification tool associated to the GTDB. However, GTDB-tk is much more sensitive **if your assembled genome has no direct species representative in the database**. Furthermore, skani does not put the genome on a tree. 
+This workflow is magnitudes faster than [GTDB-tk](https://github.com/Ecogenomics/GTDBTk), a classification tool associated with the GTDB. However, GTDB-tk is much more sensitive **if your assembled genome has no direct species representative in the database**. Furthermore, skani does not put the genome on a tree. 
 
 ### Summary 
 
-skani works great if you want to classify MAGs that are well-characterized quickly, but does not work as well for novel genomes (< 80% ANI). Try [GTDB-tk](https://github.com/Ecogenomics/GTDBTk) instead for novel genomes and tree placement.
+skani works great if you want to classify MAGs that are well-characterized but does not work as well for novel genomes (< 80% ANI). Try [GTDB-tk](https://github.com/Ecogenomics/GTDBTk) instead for novel genomes and tree placement.
 
 ## Use case 2: metagenomic contig searching
 
-If you have a metagenomic assembly that is unbinned, you can still search the **contigs** in the assembly *as long as the contigs are long enough*. 
+If you have contigs from metagenome assembly, you can search the **contigs** in the assembly *as long as the contigs are long enough*. 
 
-By default, > 10kb seems quite well for species level (> 95% ANI) searching, but "long enough" depends on the exact parameters specified by skani. If you want to classify shorter contigs, see [the advanced guide](https://github.com/bluenote-1577/skani/wiki/skani-advanced-usage-guide#ani-calculations-for-small-genomesreads) for how to choose parameters. 
+By default, > 10kb seems okay for species level (> 95% ANI) searching, but "long enough" depends on the exact parameters specified by skani. If you want to classify shorter contigs, see [the advanced guide](https://github.com/bluenote-1577/skani/wiki/skani-advanced-usage-guide#ani-calculations-for-small-genomesreads) for how to choose parameters. 
 
 ### Comparing contigs against a large database
 
@@ -48,7 +48,7 @@ To search your contigs, run
 skani search --qi ERR7625404_assembly.fasta -d gtdb_skani_database_ani -o results_file.txt -t 10
 ```
 
-making sure to use the `--qi` option, which searches individual contigs. The output looks like the following:
+Use the `--qi` option to search individual contigs. The output looks like:
 
 ```sh
 Ref_file       Query_file      ANI     Align_fraction_ref      Align_fraction_query    Ref_name        Query_name
@@ -64,7 +64,7 @@ gtdb_genomes_reps_r214/database/GCA/900/555/635/GCA_900555635.1_genomic.fna.gz  
 
 ```
 
-The `query_file` column is always the same this time, because we only have one input file. The contig being compared is shown in the last column under `Query_name` (you have to scroll all the way to the right in the box above). 
+The `query_file` column is always the same because we only have one input file. The contig being compared is shown in the last column under `Query_name` (you have to scroll to the right in the box above). 
 
 Notice the contig_1002 in the above list (last 3 entries). It has 
 
@@ -72,11 +72,11 @@ Notice the contig_1002 in the above list (last 3 entries). It has
 2. 98.43 ANI to `NZ_CP012938.1 Bacteroides ovatus strain ATCC 8483`, a different Bacteroides genome, but 81.59% of the genome is mapped.
 3. 98.10 ANI to `SLU01000001.1 uncultured Bacteroides sp. isolate UMGS1845 genome assembly`, and only 15.85% of the genome is mapped.
 
-I think most people would believe 2. is the correct classification, even though it has lower ANI than 1. This means that **you have to use both AF and ANI for contig classification**. 
+Most people would believe 2. is the correct classification, even though it has lower ANI than 1. This means that **you have to use both AF and ANI for contig classification**. 
 
 ### Summary
 
-I would recommend the ranking the classifications by a combination of AF and ANI, and taking ANI > 95% for species level classification. You should also take the contig length into account, since a contig of 20kb could map to 10 species with > 95% ANI and 100% AF if it is a mobile element. 
+I recommend ranking the classifications by a combination of AF and ANI and taking ANI > 95% for species-level classification. You should also consider the contig length: a contig of 20kb could map to many species with > 95% ANI and 100% AF if it is a mobile element. 
 
 ### Runtime 
 
@@ -96,21 +96,18 @@ Command being timed: "skani search ERR7625404_assembly.fasta --qi -t 10 -d gtdb_
 
 ```
 
-This took around about 1 minute and 30 seconds and 24 GB of RAM (searching contigs takes slightly more RAM because of differences how skani does indexing) to search **3700 contigs**. Pretty fast! But beware that the classification is limited by contig length and genomic distance, so searching small contigs below the species level is not possible. 
+This took around about 1 minute and 30 seconds and 24 GB of RAM to search **3700 contigs**. Pretty fast! But beware that the classification is limited by contig length and genomic distance, so searching small contigs below the species level is not possible. 
 
 In this example, of the ~3700 contigs, 3133 of them had a hit against the GTDB-database (version 214). This will be worse for short-read assemblies and for samples that are not as well characterized (this assembly was human gut, which is very well characterized). 
 
-**Tip for low-memory usage:** in skani v0.1.2, you can use the `--no-marker-index` option to reduce memory to about ~6 GB at the cost of making the search much slower. You can also make the `-m` parameter larger, but this will make classification worse for smaller contigs. 
-
 ## Aside: "Conserved" region given by aligned fraction information for contig_1002
 
-Why did the previous contig_1002 map to at least 3 genomes quite well? This contig is ~ 120kb long, so this is a non-trivial amount of mapping to all 3 genomes. We can make a guess as to what's going on here:
+Why did the previous contig_1002 map to at least 3 genomes quite well? This contig is ~ 120kb long, so this is a non-trivial amount of mapping to all 3 genomes. We can guess what's going on here:
 
-1. Some sort of recombination between two Bacteroides organisms possibly in the sample
-2. A long shared "conserved" element (mobile? contamination?)
-3. A misassembly by metaFlye caused a chimeric contig for two Bacteroides organisms
+1. A long shared "conserved" element (mobile? contamination?)
+2. A misassembly by metaFlye caused a chimeric contig for two Bacteroides organisms
 
-All three of these Bacteroides genomes have < 75% ANI with respect to each other (as given by BLAST-based ANI). Without further investigation, 2. seems likely as 17.24% and 15.85% are suspiciously similar -- perhaps the same region is being aligned to both genomes?
+All three of these Bacteroides genomes have < 75% ANI to each other (as given by BLAST-based ANI). Without further investigation, 1. seems likely as 17.24% and 15.85% are suspiciously similar -- perhaps the same region is being aligned to both genomes?
 
 To further investigate, I used minimap2 to map `contig_1002` against the `RZZX01000132.1 Bacteroidia bacterium isolate` and `SLU01000001.1 uncultured Bacteroides sp. isolate UMGS1845 genome assembly` assemblies (you can try this out yourself as well) giving the following:
 
@@ -127,15 +124,15 @@ USLU01000175.1	3861	10	3726	-	contig_1002	116935	68978	72693	3160	3720	60	tp:A:P
 
 ```
 
-Notice the 69kb - 90ish kb mappings in the 7th and 8th column for both mappings. The cm:i flag gives a indication of alignment length and goodness (i.e. how many minimizer k-mers are on minimap2's chain; don't worry about this if you're unfamiliar with minimap2). 
+Notice the 69kb - 90kb mappings in the 7th and 8th column for both mappings. The cm:i flag gives a indication of alignment length and goodness (i.e. how many minimizer k-mers are on minimap2's chain; don't worry about this if you're unfamiliar with minimap2). 
 
-As expected, bases **69kb - 90ish kb** on the contig mapped to both genomes very well, but had little sequence homology outsides these two bases. It appears that bases 69kb - 89kb on the contig is some sort of conserved element. 
+As expected, bases **69kb - 90ish kb** on the contig mapped to both genomes very well, but had little sequence homology outside these two bases. It appears that bases 69kb - 89kb on the contig is some sort of conserved element. 
 
 ### Spoiler: what was this element?
 
 I blasted the 69kb - 90kb region of this contig, and it had **100% aligned fraction and 99% sequence identity to a 400 kb phage** -- it looks like we found some sort of mobile viral element.
 
-**Key takeaway**: Because skani is an approximate mapper, it is able to give some information about sequence homology and can unveil "conserved elements".
+**Key takeaway**: Because skani is an approximate mapper, it can give some information about sequence homology and can unveil "conserved elements".
 
 You can try looking at the results file from this assembly; it is **littered** with examples of contigs mapping to multiple different genera with > 95% ANI:
 ```
