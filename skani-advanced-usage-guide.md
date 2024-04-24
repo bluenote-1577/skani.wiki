@@ -10,7 +10,7 @@ When comparing
 
 **when in doubt, use the default parameters**. 
 
-We list below certain cases (e.g. viruses, small contigs) you may want to test out different parameters or fine-tune. 
+We list below certain cases (e.g. viruses, small contigs, MAGs) you may want to test out different parameters or fine-tune. 
 
 ## skani bias, accuracy, and AF with the -c parameter
 
