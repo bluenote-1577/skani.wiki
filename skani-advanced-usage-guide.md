@@ -10,32 +10,24 @@ When comparing
 
 **when in doubt, use the default parameters**. 
 
-We have engineered skani to work well with bacterial/archaeal/small eukaryotic genomes most of the time. We list below certain cases you may want to test out different parameters or fine-tune. 
+We list below certain cases (e.g. viruses, small contigs) you may want to test out different parameters or fine-tune. 
 
 ## skani bias, accuracy, and AF with the -c parameter
 
 We found that skani's default ANI estimation can be slightly biased upwards in certain ranges and for eukaryotic MAGs. See the extended figures in our paper for more insight on skani's ANI estimate as a function of true ANI. 
 
 1. Lowering `-c` **sometimes** gives a more accurate ANI estimate, but not always. In fact, there are cases where it gives a **worse estimate**.
-
 2. However, we found that lowering the -c parameter **almost always** makes the **AF** calculation more accurate, so consider this if AF is something you care about. For default c = 125, AF gets less accurate as ANI decreases; **you should probably lower -c for ANI < 95% to get more accurate AFs**. 
+3. Lowering `-c` is recommended for comparing small genomes (e.g. viruses) or contigs. 
 
 ## Pre-set values for `c`
 
 The default value of `c` is 125. Since skani v0.1.2, see `skani dist -h` for information on the pre-set values of `--slow, --medium, --fast` corresponding to c = 30, 70, and 200. 
 
 1. `DEFAULT` (`-c 125`) is somewhere between `--medium` and `--fast`. 
-2. `--slow` (`-c 30`) gives good AFs but has worse accuracy unless the genomes are very fragmented (< 3kb N50) or very distant (low ANI).  
+2. `--slow` (`-c 30`) gives good AFs but has worse accuracy unless the genomes are very fragmented (< 3kb N50) or very distant (low ANI). 
 3. `--medium` (`-c 70`) seems to work okay for decently fragmented MAGs and more distant genomes; may slightly underestimate ANI on higher-quality genomes though. 
 4. `--fast` (`-c 200`) is twice as fast and memory-efficient. Works okay for higher N50 and higher ANI (> 10kb N50, > 95% ANI) and if AF isn't as important. 
-
-# ANI debiasing by trained regression
-
-Since v0.1.0, skani outputs a more accurate ANI by debiasing an initial ANI estimate using a trained regression model. This model is trained on bacterial MAGs, but it seems to work quite well on even complete genomes, and eukaryotes as well. 
-
-The debiasing step is turned on when there are > 150,000 bases mapped between the genomes and if `c >= 70`. In particular, the default parameters enable the debiasing step. We've found that this step is helpful most of the time, but turning off ANI debiasing using the `--no-learned-ani` command may be beneficial in edge cases. 
-
-Let us know if you find that the debiasing procedure is giving weird results, as this feature is still quite new. 
 
 # ANI calculations for small genomes/reads
 
@@ -111,3 +103,9 @@ This cutoff is only **approximate**. If the true predicted ANI is greater than `
 In skani v0.1.0 - v0.1.4, the `--median` and `--robust` options **bias the ANI upwards a decent amount** (95% -> 96% happens, for example). They may sometimes give more concordant clusterings, but I recommend only using these options if you are fine with a decent amount of bias. 
 
 In skani v0.1.5 and onwards, `--robust` will have slightly less bias for bacterial genomes (learned ANI regression will be turned on; it was not turned on before).
+
+# ANI debiasing by trained regression
+
+Since v0.1.0, skani outputs a more accurate ANI by debiasing an initial ANI estimate using a trained regression model. This model is trained on bacterial MAGs, but it seems to work quite well on even complete genomes, and eukaryotes as well. 
+
+The debiasing step is turned on when there are > 150,000 bases mapped between the genomes and if `c >= 70`. In particular, the default parameters enable the debiasing step. We've found that this step is helpful most of the time, but turning off ANI debiasing using the `--no-learned-ani` command may be beneficial in edge cases. 
