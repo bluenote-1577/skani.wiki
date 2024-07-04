@@ -22,7 +22,7 @@ We found that skani's default ANI estimation can be slightly biased upwards in c
 
 ## Pre-set values for `c`
 
-The default value of `c` is 125. Since skani v0.1.2, see `skani dist -h` for information on the pre-set values of `--slow, --medium, --fast` corresponding to c = 30, 70, and 200. 
+The default value of `c` is 125. See `skani dist -h` for information on the pre-set values of `--slow, --medium, --fast` corresponding to c = 30, 70, and 200. 
 
 1. `DEFAULT` (`-c 125`) is somewhere between `--medium` and `--fast`. 
 2. `--slow` (`-c 30`) gives good AFs but has worse accuracy unless the genomes are very fragmented (< 3kb N50) or very distant (low ANI). 
@@ -47,8 +47,9 @@ For parameters:
 
 1. The default marker size `-m` is set to 1000, so we take one marker per every 1000 k-mers. A good rule of thumb is that you want at least 20 markers on average, so set `-m` < avg_genome_length / 20. 
 2. Consider setting `-c` to lower values, e.g. 60, for less accurate reads. The longer + higher identity the reads, the higher `-c` can be.
-3. skani currently loads each query file entirely into memory instead of processing one read at a time. Consider splitting large sets of reads. 
-4. Setting `-s` to higher values, e.g. `-s 92` is strongly recommended if using the `--keep-refs option`, otherwise you will get many spurious matches. 
+3. Setting `-s` to higher values, e.g. `-s 92` is strongly recommended if using the `--keep-refs option`, otherwise you will get many spurious matches. 
+4. Try using `--faster-small` for lots of small contigs -- this speeds up viral/plasmid all-to-all comparisons drastically. Ensure that `-m` is set reasonably though. 
+
 
 # Inverted Indexing and filtering of genomes
 
