@@ -28,30 +28,33 @@ The default value of `c` is 125. See `skani dist -h` for information on the pre-
 2. `--slow` (`-c 30`) gives good AFs but has worse accuracy unless the genomes are very fragmented (< 3kb N50) or very distant (low ANI). 
 3. `--medium` (`-c 70`) seems to work okay for decently fragmented MAGs and more distant genomes; may slightly underestimate ANI on higher-quality genomes though. 
 4. `--fast` (`-c 200`) is twice as fast and memory-efficient. Works okay for higher N50 and higher ANI (> 10kb N50, > 95% ANI) and if AF isn't as important. 
+5. *since v0.2.2*: `--small-genomes` (`-c 30 -m 200`) is recommended for sequences < 20kb, e.g. viruses or viruses. Similar to `--slow` but adjusts the `-m` parameter (see below). 
 
-# ANI calculations for small genomes/reads
+# ANI calculations for smaller sequences
 
-skani is not necessarily designed for comparing long-reads or very small contigs, but it seems to work relatively well for ANI when the reads/contigs are long enough (> 3kb at least). 
+> [!TIP]
+> Since v0.2.2, skani now has the `--small-genomes` option, which is an alias for `-c 30 -m 200 --faster-small`. 
+
+skani is not necessarily designed for comparing long reads or very small contigs, but it seems to work relatively well for ANI when the sequences are long enough (> 2kb at least). 
 
 - skani can not classify short reads. Use a taxonomic classifier such as kraken for this.
 - skani can not compare *collections* of short-reads. Use Mash or sourmash for this.
 - skani is much less memory-efficient when querying many small sequences 
 
-For small contigs or long-reads, here are some suggestions:
+For small sequences, here are some suggestions:
 
-1. **Make sure to use the `--qi` or `--ri` options for `skani search` or `skani dist` if your contigs/reads are all in one file.**
-2. `skani dist` will be **much** faster than `skani search` if you use long-reads/small contigs, since the bottleneck will be loading genomes into memory. 
-3. If searching against a database and memory is a bottleneck, try `skani search --keep-refs` for a memory-efficient compromise; this keeps loaded genomes that pass the filter in memory so you don't have to reload the same genomes over again. 
+1. **Make sure to use the `--qi` or `--ri` or `-i` options for `skani triangle/dist/search` if your contigs/reads are all in one file.**
+2. `skani dist` will be **much** faster than `skani search` since the bottleneck will be loading genomes into memory. 
+3. Consider the `--faster-small` option (since v0.2.1) to increase speed for massive, small genome datasets
 
 For parameters:
 
 1. The default marker size `-m` is set to 1000, so we take one marker per every 1000 k-mers. A good rule of thumb is that you want at least 20 markers on average, so set `-m` < avg_genome_length / 20. 
 2. Consider setting `-c` to lower values, e.g. 60, for less accurate reads. The longer + higher identity the reads, the higher `-c` can be.
-3. Setting `-s` to higher values, e.g. `-s 92` is strongly recommended if using the `--keep-refs option`, otherwise you will get many spurious matches. 
-4. Try using `--faster-small` for lots of small contigs -- this speeds up viral/plasmid all-to-all comparisons drastically. Ensure that `-m` is set reasonably though. 
+4. Try using `--faster-small` for lots of small contigs -- this speeds up viral/plasmid all-to-all comparisons drastically. `--faster-small` will be much less sensitive if `-m` is not appropriately set (see above). 
 
 
-# Inverted Indexing and filtering of genomes
+# Inverted Indexing and filtering of genomes with `-m`
 
 skani uses an inverted index for k-mer filtering. This loads all marker k-mers into a hash table. This is turned on automatically if:
 
