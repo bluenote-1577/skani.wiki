@@ -45,9 +45,12 @@ skani triangle viruses.fna -i -m 200 --slow (OR --medium) -t (threads) -E --fast
 * `-i` uses contigs within the fasta file for comparison
 * `-m 200` sets marker k-mers to appear 1/200 bases. Genome length / `-m` should ideally be > 20. Large contigs -> set this higher. Small contigs -> set this smaller. 
 * small genomes may benefit from the `--slow` or `--medium` options. This sets `-c` to be smaller and gives better AFs, and sometimes (but not always!) better ANIs.
-* `--faster-small` makes skani faster by using more aggressive ANI filtering for very small genomes. This helps for large data sets, optional on small ones. 
+* `--faster-small` makes skani faster by using more aggressive ANI filtering for very small genomes. This increases speed for large data sets (> 10k sequences) but loses a bit of sensitivity.  
 * `-s 90` sets skani to screen comparisons for only approximately > 90% ANI. Feel free to set this higher or lower. Do not expect filtering 
 to be accurate for small genomes and < 85% ANI. 
+
+> [!TIP]
+> Since v0.2.2, skani has the `--small-genomes` option equivalent to `-c 30 -m 200 --faster-small`. 
 
 ## Searching contigs/long-reads against genomes
 
