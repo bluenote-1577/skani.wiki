@@ -33,7 +33,7 @@ The default value of `c` is 125. See `skani dist -h` for information on the pre-
 # ANI calculations for smaller sequences
 
 > [!TIP]
-> Since v0.2.2, skani now has the `--small-genomes` option, which is an alias for `-c 30 -m 200 --faster-small`. 
+> Since v0.2.2, skani now has the `--small-genomes` option, which is an alias for `-c 30 -m 200 --faster-small`. You can try `-c 30 -m 100 --faster-small` for even more sensitive results. 
 
 skani is not necessarily designed for comparing long reads or very small contigs, but it seems to work relatively well for ANI when the sequences are long enough (> 2kb at least). 
 
