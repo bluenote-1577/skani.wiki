@@ -11,10 +11,12 @@ tar -zxvf skani-gtdb-r214-sketch-v0.2.tar.gz
 
 skani search my_genome.fa -d skani-gtdb-r214-sketch-v0.2 -o results.tsv
 ```
-
 The below tutorial will be faster if you already have the GTDB database available. 
 
 ---------------------------
+
+> [!NOTE]
+> GTDB-R220 is a new version of the GTDB database that supersedes GTDB-R214. This tutorial still uses GTDB-R214, but you can replace it with GTDB-R220 if desired.
 
 Requirements
 * skani is installed and in PATH (i.e. typing `skani -h` works). See skani's README for how to install skani. 
@@ -30,13 +32,13 @@ What we will do
 The database is > 70 GB compressed, so this may take a while to download and unzip.
 
 ```sh 
-#old version
-#wget https://data.gtdb.ecogenomic.org/releases/release207/207.0/genomic_files_reps/gtdb_genomes_reps_r207.tar.gz
-#tar -xf gtdb_genomes_reps_r207.tar.gz
-
-#new version
+# version R214
 wget https://data.gtdb.ecogenomic.org/releases/release214/214.1/genomic_files_reps/gtdb_genomes_reps_r214.tar.gz
 tar -xf gtdb_genomes_reps_r214.tar.gz
+
+# new version if desired
+# wget https://data.gtdb.ecogenomic.org/releases/release220/220.0/genomic_files_reps/gtdb_genomes_reps_r220.tar.gz
+# tar -xf gtdb_genomes_reps_r220.tar.gz
 ```
 
 ### 2. Preprocess the files so skani can index the database. 
