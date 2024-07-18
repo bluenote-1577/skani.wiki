@@ -6,7 +6,8 @@ This is not a definitive guide but may be helpful for further investigation. See
 
 ## General rule for parameter tuning
 
-For bacterial/archaeal/eukaryotic genomes: when in doubt, use the default parameters. 
+1. For bacterial/archaeal/eukaryotic genomes: when in doubt, use the default parameters. 
+2. For smaller genomes (plasmids, viruses, etc): you may need some tuning -- see [advanced](https://github.com/bluenote-1577/skani/wiki/skani-advanced-usage-guide) guide and below
 
 ## Searching bacterial/archaeal genomes against a large database
 
@@ -38,19 +39,20 @@ skani triangle -s 93 my_genome_folder/* -t (threads) -E --medium > results.tsv
 
 ## All-to-all comparison with lots of small contigs (e.g. viruses, plasmids)
 
+> [!TIP]
+> Since v0.2.2, skani has the `--small-genomes` option equivalent to `-c 30 -m 200 --faster-small`. 
+
 ```sh
 skani triangle viruses.fna -i -m 200 --slow (OR --medium) -t (threads) -E --faster-small -s 90 > results.tsv
 ```
 **Important points**
 * `-i` uses contigs within the fasta file for comparison
-* `-m 200` sets marker k-mers to appear 1/200 bases. Genome length / `-m` should ideally be > 20. Large contigs -> set this higher. Small contigs -> set this smaller. 
+* `-m 200` sets marker k-mers to appear 1/200 bases. Genome length / `-m` should ideally be > 20. Larger contigs -> set this higher. Smaller contigs -> set this smaller. 
 * small genomes may benefit from the `--slow` or `--medium` options. This sets `-c` to be smaller and gives better AFs, and sometimes (but not always!) better ANIs.
 * `--faster-small` makes skani faster by using more aggressive ANI filtering for very small genomes. This increases speed for large data sets (> 10k sequences) but loses a bit of sensitivity.  
 * `-s 90` sets skani to screen comparisons for only approximately > 90% ANI. Feel free to set this higher or lower. Do not expect filtering 
 to be accurate for small genomes and < 85% ANI. 
 
-> [!TIP]
-> Since v0.2.2, skani has the `--small-genomes` option equivalent to `-c 30 -m 200 --faster-small`. 
 
 ## Searching contigs/long-reads against genomes
 
