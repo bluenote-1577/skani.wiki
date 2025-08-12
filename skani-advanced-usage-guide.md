@@ -1,3 +1,20 @@
+
+<!-- @import "[TOC]" {cmd="toc" depthFrom=1 depthTo=6 orderedList=false} -->
+
+<!-- code_chunk_output -->
+
+- [Adjusting memory/speed/accuracy tradeoffs](#adjusting-memoryspeedaccuracy-tradeoffs)
+  - [skani bias, accuracy, and AF with the -c parameter](#skani-bias-accuracy-and-af-with-the--c-parameter)
+  - [Pre-set values for `c`](#pre-set-values-for-c)
+- [ANI calculations for smaller sequences](#ani-calculations-for-smaller-sequences)
+- [Screening: comparing only high ANI genomes with -s to speed up computations](#screening-comparing-only-high-ani-genomes-with--s-to-speed-up-computations)
+- [Inverted Indexing and filtering of genomes with `-m`](#inverted-indexing-and-filtering-of-genomes-with--m)
+- [Comparing lower ANI genomes.](#comparing-lower-ani-genomes)
+- [Robust and Median options](#robust-and-median-options)
+- [ANI debiasing by trained regression](#ani-debiasing-by-trained-regression)
+
+<!-- /code_chunk_output -->
+
 # Adjusting memory/speed/accuracy tradeoffs 
 
 When comparing
@@ -12,9 +29,10 @@ We list below certain cases (e.g. viruses, small contigs, MAGs) you may want to 
 
 ## skani bias, accuracy, and AF with the -c parameter
 
-1. Lowering `-c` **sometimes** gives a more accurate ANI estimate, but not always. In fact, there are cases where it gives a **worse estimate**.
-2. However, we found that lowering the -c parameter **almost always** makes the **AF** calculation more accurate, so consider this if AF is something you care about. For default c = 125, AF gets less accurate as ANI decreases; **you should probably lower -c for ANI < 95% to get more accurate AFs**. 
-3. Lowering `-c` is recommended for comparing small genomes (e.g. viruses) or contigs. 
+1. Lowering `-c` is recommended for comparing small genomes (e.g. viruses) or contigs. 
+2. Lowering `-c` **sometimes** gives a more accurate ANI estimate, but not always. In fact, there are cases where it gives a **worse estimate**.
+3. However, we found that lowering the -c parameter **almost always** makes the **AF** calculation more accurate, so consider this if AF is something you care about. 
+4. For default c = 125, AF gets less accurate as ANI decreases; **you should probably lower -c for ANI < 95% to get more accurate AFs**. 
 
 > [!NOTE]
 > See aligned fraction vs `-c` graphs [here](https://www.nature.com/articles/s41592-023-02018-3/figures/8) and [here](https://www.nature.com/articles/s41592-023-02018-3/figures/9). ANI vs `-c` graph can be found in Supp. Fig. 6 and 10 [in the Supp. Materials.](https://static-content.springer.com/esm/art%3A10.1038%2Fs41592-023-02018-3/MediaObjects/41592_2023_2018_MOESM1_ESM.pdf)

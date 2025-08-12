@@ -1,6 +1,21 @@
-# skani cookbook - common use cases
+
+## skani cookbook - common use cases
 
 This cookbook presents some examples of common use cases for skani and how to set parameters. 
+
+<!-- @import "[TOC]" {cmd="toc" depthFrom=1 depthTo=6 orderedList=false} -->
+
+<!-- code_chunk_output -->
+
+- [skani cookbook - common use cases](#skani-cookbook---common-use-cases)
+- [General rule for parameter tuning](#general-rule-for-parameter-tuning)
+- [Searching bacterial/archaeal genomes against a large database](#searching-bacterialarchaeal-genomes-against-a-large-database)
+- [All-to-all bacterial/archaeal species-level (>95% ANI) comparison for dereplication](#all-to-all-bacterialarchaeal-species-level-95-ani-comparison-for-dereplication)
+- [All-to-all comparison with lots of small contigs (e.g. viruses, plasmids)](#all-to-all-comparison-with-lots-of-small-contigs-eg-viruses-plasmids)
+- [Searching contigs/long-reads against genomes](#searching-contigslong-reads-against-genomes)
+
+<!-- /code_chunk_output -->
+
 
 This is not a definitive guide but may be helpful for further investigation. See the [basic](https://github.com/bluenote-1577/skani/wiki/skani-basic-usage-guide) or [advanced](https://github.com/bluenote-1577/skani/wiki/skani-advanced-usage-guide) guides for documentation. 
 

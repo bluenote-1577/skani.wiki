@@ -1,22 +1,25 @@
 The following tutorial shows how to search genomes with skani against a large database (> 85,000 genomes) in seconds.
 
 ----------------------------
-### Update 2024-03-31: GTDB-R214 pre-sketched databases
+### Update 2025-08-10: GTDB-R226 pre-sketched databases
 
-You can download a preprocessed version of the GTDB-R214 database for searching: [the .tar.gz file is available here](https://storage.googleapis.com/skani_files/skani-gtdb-r214-sketch-v0.2.tar.gz).
+> [!IMPORTANT]
+> `skani sketch` changed in v0.3 (August 2025). Older `sketch` outputs (< v0.3) are no longer compatible. 
+
+You can download a preprocessed version of the GTDB-R226 database for searching: 
 
 ```sh
-wget https://storage.googleapis.com/skani_files/skani-gtdb-r214-sketch-v0.2.tar.gz 
-tar -zxvf skani-gtdb-r214-sketch-v0.2.tar.gz
+wget http://faust.compbio.cs.cmu.edu/skani-files/skani_gtdb_r226-v0.3.tar.gz
+tar -zxvf skani_gtdb_r226-v0.3.tar.gz
 
-skani search my_genome.fa -d skani-gtdb-r214-sketch-v0.2 -o results.tsv
+skani search my_genome.fa -d skani_gtdb_r226-v0.3 -o results.tsv
 ```
 The below tutorial will be faster if you already have the GTDB database available. 
 
 ---------------------------
 
 > [!NOTE]
-> GTDB-R220 is a new version of the GTDB database that supersedes GTDB-R214. This tutorial still uses GTDB-R214, but you can replace it with GTDB-R220 if desired.
+> This tutorial still uses GTDB-R214, which is an older database. You can replace it if desired; see the GTDB website for a newer database. 
 
 Requirements
 * skani is installed and in PATH (i.e. typing `skani -h` works). See skani's README for how to install skani. 

@@ -1,18 +1,22 @@
 
 ## skani sketch - storing sketches/indices on disk
-```sh
-# sketch genomes, output in sketch_folder, 20 threads
-skani sketch genome1.fa genome2.fa ... -o sketch_folder -t 20
 
-# use sketch file for computation
+> [!NOTE]
+> `skani sketch` behaviour has changed in version v0.3 (August 2025). This manual is for >= v0.3.
+
+```sh
+# sketch genomes, output searchable database
+skani sketch genome1.fa genome2.fa ... -o sketch_folder -t 20
+skani search -d sketch_folder my_genome_query.fasta
+
+# make individual, pre-indexed sketches
+skani sketch --separate-sketches genome1.fa genome2.fa -o sketch_folder
 skani dist sketch_folder/genome1.fa.sketch sketch_folder/genome2.fa.sketch
 ```
 
-`sketch` computes the sketch (a.k.a index) of a genome and stores it in a new folder. For each file `genome.fa`,  the new file `sketch_folder/genome.fa.sketch` is created. 
+`sketch` computes a sketch (i.e., an index) of a set of genomes. This index is searchable in a memory efficient manner with `search`.
 
-The `.sketch` files can be used as faster drop-in substitutes for fasta files. 
-
-A special file `markers.bin` is also constructed and used specifically for the `search` command. *Modifying the output folder may invalidate the `search` command.*
+Alternatively, `sketch --separate-files` creates a `.sketch` file for each each input `genome.fa`. The `.sketch` files can be used as faster drop-in substitutes for fasta files. 
 
 
 ## skani dist - simple ANI calculation
@@ -36,11 +40,11 @@ skani dist --qi query.fa --ri ref.fa -s 90 -m 300
 ```
 
 `dist` computes ANI between all queries and all references. `dist` loads all reference and query genomes into memory. 
+
 If you're searching against a database, `search` can use much less memory (see below). With default settings, the entire GTDB-R207 database (65000 bacterial genomes) takes about 95 GB of RAM with `dist`. 
 
-If you want to do all-to-all comparisons for the same set of genomes `g1.fa g2.fa g3.fa`, use `skani triangle g1.fa g2.fa g3.fa -E` instead of `skani dist -q g1.fa g2.fa g3.fa -r g1.fa g2.fa g3.fa` -- it is 2x faster. 
+If you want to do all-to-all comparisons for the same set of genomes `g1.fa g2.fa g3.fa`, use `skani triangle g1.fa g2.fa g3.fa -E` instead of `skani dist -q g1.fa g2.fa g3.fa -r g1.fa g2.fa g3.fa`. `triangle` is 2x faster. 
 
-All skani ANI calculations, including `dist`, turns on a trained ANI debiasing step to make ANI more accurate. 
 See the [advanced usage guide](https://github.com/bluenote-1577/skani/wiki/skani-advanced-usage-guide) for information on optimally using skani when
 
 * genomes are small (`-m` parameter becomes important)
@@ -56,14 +60,11 @@ skani sketch genome1.fa genome2.fa ... -o database
 # query query1.fa, query2.fa, ... against sketches in sketch_folder
 skani search -d database query1.fa query2.fa ...  -o output.txt
 ```
-`search` is a memory efficient method of calculating ANI against a large reference database. Searching against
-the GTDB database (> 65000 genomes) takes only 6 GB of memory using `search`. This is achieved by only
-fully loading genomes that pass a filter into memory, and discarding the index after each query is done. 
+`search` is a memory efficient method of calculating ANI against a large reference database. Searching one gneome against ~65000 genomes takes only 6 GB of memory using `search`. This is achieved by only loading genomes that pass a filter into memory, then discarding the genome after each query is done. 
 
 **The parameters for `search` are obtained from the parameters used for the `sketch` option**, so if you sketch with say `-c 60` for the `sketch` option, this will be implied in the `search` option. 
 
-If you're querying many sequences, the file I/O step will dominate the running time, so consider 
-using `dist` instead if you have enough RAM. 
+If you're querying many sequences, the file I/O step will dominate the running time, so consider using `dist` instead if you have enough RAM. 
 
 ## skani triangle - all-to-all ANI computation 
 ```sh
