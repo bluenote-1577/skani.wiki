@@ -29,7 +29,7 @@ skani dist --qi -q query1.fa -r ref1.fa
 skani dist --rl ref_list.txt --ql query_list.txt
 
 # estimate confidence interval
-skani dist --ci sketch_folder/genome1.fa.sketch sketch_folder/genome2.fa.sketch
+skani dist --ci query1.fa ref1.fa
 
 # turn off the ANI debiasing step
 skani dist query1.fa ref1.fa --no-learned-ani
@@ -41,7 +41,7 @@ skani dist --qi query.fa --ri ref.fa -s 90 -m 300
 
 `dist` computes ANI between all queries and all references. `dist` loads all reference and query genomes into memory. 
 
-If you're searching against a database, `search` can use much less memory (see below). With default settings, the entire GTDB-R207 database (65000 bacterial genomes) takes about 95 GB of RAM with `dist`. 
+If you're searching against a database, `search` can use much less memory (see below). 
 
 If you want to do all-to-all comparisons for the same set of genomes `g1.fa g2.fa g3.fa`, use `skani triangle g1.fa g2.fa g3.fa -E` instead of `skani dist -q g1.fa g2.fa g3.fa -r g1.fa g2.fa g3.fa`. `triangle` is 2x faster. 
 
@@ -75,7 +75,7 @@ skani triangle genome1.fa genome2.fa genome3.fa -o lower_triangle_matrix.txt
 skani triangle -l list_of_genomes.txt -o sparse_matrix.txt --sparse 
 
 # output square matrix
-skani triangle genome1.fa genom2.fa genome3.fa --full-matrix 
+skani triangle genome1.fa genome2.fa genome3.fa --full-matrix 
 
 ```
 
