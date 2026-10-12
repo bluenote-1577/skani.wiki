@@ -17,8 +17,9 @@ skani search my_genome.fa -d skani_gtdb_r232-v0.4 -o results.tsv
 > The R-232 database **requires skani >= v0.4 (released Oct. 2026)**. 
 
 - ~30 GB compressed and 50 GB uncompressed.
-- http://faust.compbio.cs.cmu.edu/skani-files/skani_gtdb_r232-v0.4.tar.gz
 - Parameters: Default `-c 125, -m 1000`
+- Downloaded: http://faust.compbio.cs.cmu.edu/skani-files/skani_gtdb_r232-v0.4.tar.gz
+
 
 ### Sketched GTDB-R226 database (> 140,000 bacteria/archaea species representative genomes)
 
